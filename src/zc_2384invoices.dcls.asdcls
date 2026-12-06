@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_2384INVOICES'
+@MappingRole: true
+define role ZC_2384INVOICES {
+  grant select on ZC_2384INVOICES
+  where INHERITING CONDITIONS FROM ENTITY ZR_2384INVOICES REPLACING { ROOT WITH _BaseEntity };
+}

@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_2384CUSTCLAIMS'
+@MappingRole: true
+define role ZC_2384CUSTCLAIMS {
+  grant select on ZC_2384CUSTCLAIMS
+  where INHERITING CONDITIONS FROM ENTITY ZR_2384CUSTCLAIMS REPLACING { ROOT WITH _BaseEntity };
+}

@@ -1,0 +1,173 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'ClaimUUID'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'ClaimUUID'
+annotate view ZC_2384CUSTCLAIMS with
+{
+  @UI.facet: [ {
+    label: 'General Information', 
+    id: 'GeneralInfo', 
+    purpose: #STANDARD, 
+    position: 10 , 
+    type: #IDENTIFICATION_REFERENCE
+  } ]
+  @EndUserText.label: 'ClaimUUID'
+  @UI.identification: [ {
+    position: 10 , 
+    label: 'ClaimUUID'
+  } ]
+  @UI.lineItem: [ {
+    position: 10 , 
+    label: 'ClaimUUID'
+  } ]
+  @UI.selectionField: [ {
+    position: 10 
+  } ]
+  @UI.hidden: true
+  ClaimUUID;
+  
+  @EndUserText.label: 'ClaimID'
+  @UI.identification: [ {
+    position: 20 , 
+    label: 'ClaimID'
+  } ]
+  @UI.lineItem: [ {
+    position: 20 , 
+    label: 'ClaimID'
+  } ]
+  @UI.selectionField: [ {
+    position: 20 
+  } ]
+  ClaimID;
+  
+  @UI.identification: [ {
+    position: 30 
+  } ]
+  @UI.lineItem: [ {
+    position: 30 
+  } ]
+  @UI.selectionField: [ {
+    position: 30 
+  } ]
+  CustomerID;
+  
+  @EndUserText.label: 'CustomerName'
+  @UI.identification: [ {
+    position: 40 , 
+    label: 'CustomerName'
+  } ]
+  @UI.lineItem: [ {
+    position: 40 , 
+    label: 'CustomerName'
+  } ]
+  @UI.selectionField: [ {
+    position: 40 
+  } ]
+  CustomerName;
+  
+  @EndUserText.label: 'InvoiceID'
+  @UI.identification: [ {
+    position: 50 , 
+    label: 'InvoiceID'
+  } ]
+  @UI.lineItem: [ {
+    position: 50 , 
+    label: 'InvoiceID'
+  } ]
+  @UI.selectionField: [ {
+    position: 50 
+  } ]
+  @Consumption.valueHelpDefinition: [ { 
+    entity.element: 'InvoiceId',
+    entity.name: 'ZI_2384_INVOICES_SH'
+  } ]
+  InvoiceID;
+  
+  @EndUserText.label: 'Reason'
+  @UI.identification: [ {
+    position: 60 , 
+    label: 'Reason'
+  } ]
+  @UI.lineItem: [ {
+    position: 60 , 
+    label: 'Reason'
+  } ]
+  // @UI.selectionField: [ {
+  //   position: 60 
+  // } ]
+  Reason;
+  
+  @UI.identification: [ {
+    position: 70 
+  } ]
+  @UI.lineItem: [ {
+    position: 70 
+  } ]
+  @UI.selectionField: [ {
+    position: 70 
+  } ]
+  @Consumption.valueHelpDefinition: [ { 
+    entity.element: 'Status',
+    entity.name: 'ZI_2384_CLAIMSTATUS_SH'
+  } ]
+  Status;
+  
+  @UI.identification: [ {
+    position: 80 
+  } ]
+  @UI.lineItem: [ {
+    position: 80 
+  } ]
+  // @UI.selectionField: [ {
+  //   position: 80 
+  // } ]
+  CreatedBy;
+  
+  @UI.identification: [ {
+    position: 90 
+  } ]
+  @UI.lineItem: [ {
+    position: 90 
+  } ]
+  // @UI.selectionField: [ {
+  //   position: 90 
+  // } ]
+  CreatedAt;
+  
+  @UI.identification: [ {
+    position: 100 
+  } ]
+  @UI.lineItem: [ {
+    position: 100 
+  } ]
+  @UI.selectionField: [ {
+    position: 100 
+  } ]
+  @UI.hidden: true
+  LocalLastChangedBy;
+  
+  @UI.identification: [ {
+    position: 110 
+  } ]
+  @UI.lineItem: [ {
+    position: 110 
+  } ]
+  @UI.selectionField: [ {
+    position: 110 
+  } ]
+  @UI.hidden: true
+  LocalLastChangedAt;
+  
+  @UI.identification: [ {
+    position: 120 
+  } ]
+  @UI.lineItem: [ {
+    position: 120 
+  } ]
+  @UI.selectionField: [ {
+    position: 120 
+  } ]
+  @UI.hidden: true
+  LastChangedAt;
+}

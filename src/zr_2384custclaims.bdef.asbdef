@@ -1,0 +1,70 @@
+managed implementation in class ZBP_R_2384CUSTCLAIMS unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_2384CUSTCLAIMS alias Claims
+persistent table Z2384CUSTCLAIMS
+extensible
+draft table Z2384CSTCLAIMS_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( readonly )
+   ClaimUUID,
+   ClaimID,
+   CustomerName,
+   CustomerID,
+   CreatedBy,
+   CreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt,
+   LastChangedAt;
+
+  field ( numbering : managed )
+   ClaimUUID;
+
+//  field ( features : instance ) InvoiceID;
+
+  field ( mandatory )
+    Reason,
+    Status;
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare
+    {
+      validation validateReasonStatus;
+      validation validateInvoiceId;
+    }
+
+  determination setClaimID on modify { create; }
+  determination setCustomerName on save { create; field InvoiceID; }
+  determination setCustomerID on save { create; field InvoiceID; }
+
+  validation validateReasonStatus on save { create; field Reason, Status; }
+  validation validateInvoiceId on save { create; field InvoiceID; }
+
+  mapping for Z2384CUSTCLAIMS corresponding extensible
+  {
+    ClaimUUID = CLAIM_UUID;
+    ClaimID = CLAIM_ID;
+    CustomerID = CUSTOMER_ID;
+    CustomerName = CUSTOMER_NAME;
+    InvoiceID = INVOICE_ID;
+    Reason = REASON;
+    Status = STATUS;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+}

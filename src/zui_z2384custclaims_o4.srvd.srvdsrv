@@ -1,0 +1,14 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_2384CUSTCLAIMS'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_2384CUSTCLAIMS'
+  }
+}
+define service ZUI_Z2384CUSTCLAIMS_O4
+  provider contracts odata_v4_ui {
+  expose ZC_2384CUSTCLAIMS      as Claims;
+  expose ZI_2384_claimstatus_sh as ClaimStatusSearchHelp;
+  expose zi_2384_invoices_sh    as InvoicesSearchHelp;
+}

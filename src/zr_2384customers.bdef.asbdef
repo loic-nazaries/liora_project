@@ -1,0 +1,63 @@
+managed implementation in class ZBP_R_2384CUSTOMERS unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_2384CUSTOMERS alias Customers
+persistent table Z2384CUSTOMERS
+extensible
+draft table Z2384CUSTOMERS_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( readonly )
+   CustomerUUID,
+   CustomerID,
+   CreatedBy,
+   CreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt,
+   LastChangedAt;
+
+  field ( numbering : managed )
+   CustomerUUID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare
+    {
+        validation validateCustomerName;
+        validation validateEmail;
+    }
+
+  determination setCustomerID on modify{ create; }
+
+  validation validateCustomerName on save { create; field Name; }
+  validation validateEmail on save { create; field EmailAddress; }
+
+  mapping for Z2384CUSTOMERS corresponding extensible
+  {
+    CustomerUUID = CUSTOMER_UUID;
+    CustomerID = CUSTOMER_ID;
+    Name = NAME;
+    Street = STREET;
+    PostalCode = POSTAL_CODE;
+    City = CITY;
+    CountryCode = COUNTRY_CODE;
+    PhoneNumber = PHONE_NUMBER;
+    EmailAddress = EMAIL_ADDRESS;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+}

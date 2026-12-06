@@ -1,0 +1,61 @@
+managed implementation in class ZBP_R_2384INVOICES unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_2384INVOICES alias Invoices
+persistent table Z2384INVOICES
+extensible
+draft table Z2384INVOICES_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( readonly )
+   InvoiceUUID,
+   InvoiceID,
+   CreatedBy,
+   CreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt,
+   LastChangedAt;
+
+  field ( numbering : managed )
+   InvoiceUUID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare
+    {
+        validation validateCustomerId;
+        validation validateAmountCurrency;
+    }
+
+  determination setInvoiceID on modify { create; }
+
+  validation validateCustomerId on save { create; field CustomerId; }
+  validation validateAmountCurrency on save { create; field Amount, Currency; }
+
+  mapping for Z2384INVOICES corresponding extensible
+  {
+    InvoiceUUID = INVOICE_UUID;
+    InvoiceID = INVOICE_ID;
+    CustomerID = CUSTOMER_ID;
+    InvoiceDate = INVOICE_DATE;
+    Amount = AMOUNT;
+    Currency = CURRENCY;
+    Comments = COMMENTS;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+}
