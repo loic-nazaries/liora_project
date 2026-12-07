@@ -4,8 +4,8 @@ CLASS lhc_zr_2384custclaims DEFINITION INHERITING FROM cl_abap_behavior_handler.
               IMPORTING
                  REQUEST requested_authorizations FOR Claims
               RESULT result.
-*    METHODS get_instance_features FOR INSTANCE FEATURES
-*      keys REQUEST requested_features FOR Claims RESULT result.
+    METHODS get_instance_features FOR INSTANCE FEATURES
+      IMPORTING keys REQUEST requested_features FOR Claims RESULT result.
     METHODS setClaimID FOR DETERMINE ON MODIFY
                   keys FOR Claims~setClaimID.
     METHODS setCustomerName FOR DETERMINE ON SAVE
@@ -23,11 +23,23 @@ CLASS lhc_zr_2384custclaims IMPLEMENTATION.
   METHOD get_global_authorizations.
   ENDMETHOD.
 
-*  METHOD get_instance_features.
-*    result = VALUE #( FOR key IN keys
-*                      ( %tky                       = key-%tky
-*                        %features-%field-InvoiceID = if_abap_behv=>fc-f-read_only ) ).
-*  ENDMETHOD.
+  METHOD get_instance_features.
+    DATA lt_saved TYPE SORTED TABLE OF z2384custclaims WITH UNIQUE KEY client claim_uuid.
+
+    IF keys IS NOT INITIAL.
+      SELECT claim_uuid FROM z2384custclaims
+        FOR ALL ENTRIES IN @keys
+        WHERE claim_uuid = @keys-ClaimUUID
+        INTO CORRESPONDING FIELDS OF TABLE @lt_saved.
+    ENDIF.
+
+    " Editable only while the claim has never been saved (creation); read-only afterwards
+    result = VALUE #( FOR key IN keys
+                      ( %tky                       = key-%tky
+                        %features-%field-InvoiceID = COND #( WHEN line_exists( lt_saved[ claim_uuid = key-ClaimUUID ] )
+                                                             THEN if_abap_behv=>fc-f-read_only
+                                                             ELSE if_abap_behv=>fc-f-unrestricted ) ) ).
+  ENDMETHOD.
 
   METHOD setClaimID.
     SELECT SINGLE MAX( claim_id ) FROM z2384custclaims INTO @DATA(lv_max_claim_id).
@@ -143,12 +155,13 @@ CLASS lhc_zr_2384custclaims IMPLEMENTATION.
                                                       text     = 'Please enter a valid Invoice Number.' ) )
                TO reported-claims.
 
-      ELSEIF ls_claim-Status = 'N' OR ls_claim-Status = 'P'.
+      ELSE.
         " 2. Check if another active claim ('N' or 'P') exists for the invoice
         SELECT SINGLE claim_id FROM z2384custclaims
-          WHERE invoice_id = @ls_claim-InvoiceID
-            AND claim_id  <> @ls_claim-ClaimID
+          WHERE invoice_id  = @ls_claim-InvoiceID
+            AND claim_id   <> @ls_claim-ClaimID
             AND ( status = 'N' OR status = 'P' )
+          " TODO: variable is assigned but never used (ABAP cleaner)
           INTO @DATA(lv_other_claim).
 
         IF sy-subrc = 0.
@@ -161,17 +174,17 @@ CLASS lhc_zr_2384custclaims IMPLEMENTATION.
       ENDIF.
 
       " 3. Check if the Status is one of the allowed values
-      IF ls_claim-Status IS NOT INITIAL
-         AND ls_claim-Status <> 'N' AND ls_claim-Status <> 'P' AND ls_claim-Status <> 'A'
-         AND ls_claim-Status <> 'R' AND ls_claim-Status <> 'C'.
+      IF     ls_claim-Status IS NOT INITIAL
+         AND ls_claim-Status <> 'N'         AND ls_claim-Status <> 'P' AND ls_claim-Status <> 'A'
+         AND ls_claim-Status <> 'R'         AND ls_claim-Status <> 'C'.
         APPEND VALUE #( %tky = ls_claim-%tky ) TO failed-claims.
-        APPEND VALUE #( %tky = ls_claim-%tky
-                        %msg = new_message_with_text( severity = if_abap_behv_message=>severity-error
-                                                      text     = 'Invalid status. Allowed values are N, A, P, C, or R.' ) )
+        APPEND VALUE #(
+            %tky = ls_claim-%tky
+            %msg = new_message_with_text( severity = if_abap_behv_message=>severity-error
+                                          text     = 'Invalid status. Allowed values are N, A, P, C, or R.' ) )
                TO reported-claims.
       ENDIF.
 
     ENDLOOP.
   ENDMETHOD.
-
 ENDCLASS.

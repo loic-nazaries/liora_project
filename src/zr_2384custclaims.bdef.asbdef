@@ -24,7 +24,7 @@ authorization master( global )
   field ( numbering : managed )
    ClaimUUID;
 
-//  field ( features : instance ) InvoiceID;
+  field ( features : instance ) InvoiceID;
 
   field ( mandatory )
     Reason,
