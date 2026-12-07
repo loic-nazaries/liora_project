@@ -11,7 +11,10 @@ define view entity ZI_2384_INVOICES_SH
 
     left outer join       z2384custclaims as Claims
       on  Invoices.invoice_id = Claims.invoice_id
-      // and (Claims.status = 'N' or Claims.status = 'P')
+      and (
+         Claims.status        = 'N'
+         or Claims.status     = 'P'
+      )
 
 {
   key Customers.customer_uuid        as CustomerUuid,
@@ -26,9 +29,6 @@ define view entity ZI_2384_INVOICES_SH
         else 'No'
       end                            as ClaimInProgress
 }
-where
-     Claims.status = 'N'
-  or Claims.status = 'P'
 
 // define view entity zi_2384_invoices_sh
 //   as select from z2384invoices

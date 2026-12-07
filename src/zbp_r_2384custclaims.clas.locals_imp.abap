@@ -110,53 +110,64 @@ CLASS lhc_zr_2384custclaims IMPLEMENTATION.
          RESULT DATA(lt_claims).
 
     LOOP AT lt_claims INTO DATA(ls_claim).
-      IF ls_claim-Reason IS INITIAL AND ls_claim-Status IS INITIAL.
-        APPEND VALUE #( %tky = ls_claim-%tky
-                        %msg = new_message_with_text( severity = if_abap_behv_message=>severity-error
-                                                      text     = 'Reason and Status are mandatory' ) )
-               TO reported-claims.
+      IF ls_claim-Reason IS NOT INITIAL AND ls_claim-Status IS NOT INITIAL.
+        CONTINUE.
       ENDIF.
+
+      APPEND VALUE #( %tky = ls_claim-%tky ) TO failed-claims.
+
+      APPEND VALUE #( %tky = ls_claim-%tky
+                      %msg = new_message_with_text( severity = if_abap_behv_message=>severity-error
+                                                    text     = 'Reason and Status are mandatory' ) )
+             TO reported-claims.
     ENDLOOP.
   ENDMETHOD.
 
   METHOD validateInvoiceID.
     READ ENTITIES OF zr_2384custclaims IN LOCAL MODE
          ENTITY Claims
-         FIELDS ( InvoiceID Status )
+         FIELDS ( InvoiceID Status ClaimID )
          WITH CORRESPONDING #( keys )
          RESULT DATA(lt_claims).
 
     LOOP AT lt_claims INTO DATA(ls_claim).
-      " 1. Check if the InvoiceID exists in the z2384invoices table
       SELECT SINGLE invoice_id FROM z2384invoices
         WHERE invoice_id = @ls_claim-InvoiceID
         INTO @DATA(lv_invoice_id).
 
       IF sy-subrc <> 0 OR lv_invoice_id IS INITIAL.
+        " 1. Check if the InvoiceID exists in the z2384invoices table
+        APPEND VALUE #( %tky = ls_claim-%tky ) TO failed-claims.
         APPEND VALUE #( %tky = ls_claim-%tky
                         %msg = new_message_with_text( severity = if_abap_behv_message=>severity-error
                                                       text     = 'Please enter a valid Invoice Number.' ) )
                TO reported-claims.
-      ENDIF.
 
-      " 2. Check if the InvoiceID already has a claim with status 'N' or 'P'
-      SELECT SINGLE status FROM z2384custclaims
-        WHERE invoice_id = @ls_claim-InvoiceID
-        INTO @DATA(lv_status).
+      ELSEIF ls_claim-Status = 'N' OR ls_claim-Status = 'P'.
+        " 2. Check if another active claim ('N' or 'P') exists for the invoice
+        SELECT SINGLE claim_id FROM z2384custclaims
+          WHERE invoice_id = @ls_claim-InvoiceID
+            AND claim_id  <> @ls_claim-ClaimID
+            AND ( status = 'N' OR status = 'P' )
+          INTO @DATA(lv_other_claim).
 
-      IF lv_status = 'N' OR lv_status = 'P'.
-        APPEND VALUE #( %tky = ls_claim-%tky
-                        %msg = new_message_with_text( severity = if_abap_behv_message=>severity-error
-                                                      text     = 'A claim already exists for this invoice.' ) )
-               TO reported-claims.
+        IF sy-subrc = 0.
+          APPEND VALUE #( %tky = ls_claim-%tky ) TO failed-claims.
+          APPEND VALUE #( %tky = ls_claim-%tky
+                          %msg = new_message_with_text( severity = if_abap_behv_message=>severity-error
+                                                        text     = 'A claim already exists for this invoice.' ) )
+                 TO reported-claims.
+        ENDIF.
       ENDIF.
 
       " 3. Check if the Status is one of the allowed values
-      IF lv_status <> 'N' OR lv_status <> 'P' OR lv_status <> 'A' OR lv_status <> 'R' OR lv_status <> 'C'.
-        APPEND VALUE #(
-            %tky = ls_claim-%tky
-            %msg = new_message_with_text( severity = if_abap_behv_message=>severity-error
-                                          text     = 'Invalid status. Allowed values are N, A, P, C, or R.' ) )
+      IF ls_claim-Status IS NOT INITIAL
+         AND ls_claim-Status <> 'N' AND ls_claim-Status <> 'P' AND ls_claim-Status <> 'A'
+         AND ls_claim-Status <> 'R' AND ls_claim-Status <> 'C'.
+        APPEND VALUE #( %tky = ls_claim-%tky ) TO failed-claims.
+        APPEND VALUE #( %tky = ls_claim-%tky
+                        %msg = new_message_with_text( severity = if_abap_behv_message=>severity-error
+                                                      text     = 'Invalid status. Allowed values are N, A, P, C, or R.' ) )
                TO reported-claims.
       ENDIF.
 
