@@ -77,7 +77,24 @@ CLASS lhc_zr_2384customers IMPLEMENTATION.
                       %state_area = 'VALIDATE_EMAIL' )
              TO reported-customers.
 
-      IF ls_customer-EmailAddress IS NOT INITIAL.
+      " Validate that the email address is not empty
+      IF ls_customer-EmailAddress IS INITIAL.
+        APPEND VALUE #( %tky = ls_customer-%tky ) TO failed-customers.
+
+        APPEND VALUE #( %tky                  = ls_customer-%tky
+                        %state_area           = 'VALIDATE_EMAIL'
+                        %element-EmailAddress = if_abap_behv=>mk-on
+                        %msg                  = new_message_with_text( severity = if_abap_behv_message=>severity-error
+                                                                       text     = 'Please enter the email address.' ) )
+               TO reported-customers.
+        CONTINUE.
+      ENDIF.
+
+      " Validate that the email address follows the correct format
+      FIND REGEX '^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+([.][A-Za-z0-9-]+)*[.][A-Za-z]{2,}$'
+        IN ls_customer-EmailAddress.
+
+      IF sy-subrc = 0.
         CONTINUE.
       ENDIF.
 
@@ -87,7 +104,7 @@ CLASS lhc_zr_2384customers IMPLEMENTATION.
                       %state_area           = 'VALIDATE_EMAIL'
                       %element-EmailAddress = if_abap_behv=>mk-on
                       %msg                  = new_message_with_text( severity = if_abap_behv_message=>severity-error
-                                                                     text     = 'Please enter the email address.' ) )
+                                                                     text     = 'Please enter a valid email address.' ) )
              TO reported-customers.
     ENDLOOP.
   ENDMETHOD.
