@@ -6,6 +6,11 @@ This repository contains an SAP BTP ABAP Cloud project managed with abapGit. SAP
 
 Consult the [project specification](docs/project-specification.md) for the original requirements and tasks. It is an extracted reference, not proof that every requirement is implemented; inspect the current objects before making changes.
 
+Supplementary tasks were implemented:
+
+- Validation of a correct customer email address format using a regular expression in the relevant behaviour implementation.
+- Support for French language in the claim status value help and status descriptions.
+
 ## Change guidance
 
 - Inspect the related table, CDS root and projection entities, behaviour definitions, and handler classes before changing a business object. Keep field names and mappings aligned across these layers.
@@ -19,3 +24,5 @@ Consult the [project specification](docs/project-specification.md) for the origi
 ## Validation
 
 This repository has no local ABAP compiler or test runner. In an SAP ABAP Cloud environment, activate changed objects, run the applicable ABAP Test Cockpit checks, and execute relevant ABAP Unit tests when available. Report any validation that could not be run.
+
+> **Note**: Because this repository is managed with abapGit and contains only serialized SAP objects, local compilation or testing is not possible. Validation must be performed in an SAP ABAP Cloud environment by pushing changes to the source, then pulling the changes from ADT and activating the objects there.

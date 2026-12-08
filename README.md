@@ -34,6 +34,23 @@ SAP BTP ABAP Cloud project for managing customers, invoices, and customer claims
 - `.abapgit.xml` configures the repository folder used for the serialized SAP objects.
 - `AGENTS.md` provides repository-specific guidance for future code changes.
 
+## Fiori applications and launchpad sandbox
+
+The Fiori front end lives in a [separate repository](https://github.com/loic-nazaries/liora_project_fiori).
+
+- Three SAP Fiori elements apps (Customers, Invoices, Claims) were generated from the OData V4 metadata of the services exposed by this project (`zui_z2384customers_o4` -> [customers-metadata.xml](./customers-metadata.xml), `zui_z2384invoices_o4` -> [invoices-metadata.xml](./invoices-metadata.xml), `zui_z2384custclaims_o4` -> [claims-metadata.xml](./claims-metadata.xml)), so the UI follows the RAP annotations and behaviour.
+- A local launchpad sandbox (`launchpad/` in that repository) shows the three apps as tiles in one browser window and proxies requests to the ABAP backend.
+- Start it with `npm start` in `launchpad/`, then open `http://localhost:18080/index.html`.
+- The sandbox is for development only and works on live backend data.
+
+> Alternatively, the Fiori apps can be accessed directly **from this repo** with the [Liora App Launcher](./liora-app-launcher.html) by opening the `HTML` page in a browser window, without starting the local launchpad sandbox.
+
+## French support
+
+- The application works in French as well as English: the claim status value help (`ZI_2384_CLAIMSTATUS_SH`) returns status descriptions in the session language, so the status list is populated when creating a claim in a French session.
+- Status descriptions are language-dependent rows in table `Z2384CLAIMSTAT`. The status codes (`N`, `P`, `A`, `R`, `C`) are language-independent and must not change, because backend validation and the active-claim rule depend on them.
+- Further languages can be added the same way, with one row per status code and language.
+
 ## Development
 
 Use an SAP ABAP Cloud environment to import and activate the objects. Run the available ABAP Test Cockpit checks and relevant ABAP Unit tests there; this repository does not include a local build or test runner.
