@@ -17,19 +17,14 @@ CLASS zcl_2384_updstat IMPLEMENTATION.
 
     TRY.
         status_table = VALUE #( client     = sy-mandt
-                                language   = 'E'
+                                language   = 'F'
                                 created_by = cl_abap_context_info=>get_user_technical_name( )
                                 created_at = cl_abap_context_info=>get_system_date( )
-                                ( status      = 'P'
-                                  description = 'In Progress' )
-                                ( status      = 'N'
-                                  description = 'New' )
-                                ( status      = 'A'
-                                  description = 'Approved' )
-                                ( status      = 'R'
-                                  description = 'Rejected' )
-                                ( status      = 'C'
-                                  description = 'Closed' ) ).
+                                ( status = 'N' description = 'Nouvelle' )
+                                ( status = 'P' description = 'En cours' )
+                                ( status = 'A' description = 'Approuvée' )
+                                ( status = 'R' description = 'Rejetée' )
+                                ( status = 'C' description = 'Clôturée' ) ).
 
         MODIFY z2384claimstat FROM TABLE @status_table.
 
