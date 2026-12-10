@@ -10,7 +10,7 @@
 define root view entity ZC_2384INVOICES
   provider contract transactional_query
   as projection on ZR_2384INVOICES
-  association [1..1] to ZR_2384INVOICES as _BaseEntity on $projection.INVOICEUUID = _BaseEntity.INVOICEUUID
+  association [1..1] to ZR_2384INVOICES as _BaseEntity on $projection.InvoiceUUID = _BaseEntity.InvoiceUUID
 {
   key InvoiceUUID,
   InvoiceID,
@@ -33,13 +33,6 @@ define root view entity ZC_2384INVOICES
     } ]
   }
   Currency,
-  @Consumption: {
-    valueHelpDefinition: [ {
-      entity.element: 'Currency', 
-      entity.name: 'I_CurrencyStdVH', 
-      useForValidation: true
-    } ]
-  }
   Comments,
   @Semantics: {
     user.createdBy: true
