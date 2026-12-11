@@ -9,5 +9,6 @@ define view entity ZI_2384_customers_sh
   key customer_uuid         as CustomerUuid,
       @Search.defaultSearchElement: true
       customer_id           as CustomerId,
+      @EndUserText.label: 'Last Name'
       name                  as Name
 }
