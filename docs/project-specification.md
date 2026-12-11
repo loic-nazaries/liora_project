@@ -22,7 +22,7 @@ Ce projet a pour objectif de mobiliser et de mettre en pratique l'ensemble des c
 - Développer en ABAP moderne et utiliser ABAP SQL, notamment les expressions conditionnelles CASE WHEN et les jointures LEFT OUTER JOIN pour enrichir les données.
 - Appliquer les principes de la programmation orientée objet (classes, interfaces et méthodes).
 - Respecter les principes et les restrictions du modèle de développement ABAP Cloud.
-- Créer des vues CDS (vues d'interface, vues de projection et vues dédiées aux aides à la recherche), définir les comportements associés (Behavior Definitions) et développer leurs classes d'implémentation (Behavior Implementation Classes).
+- Créer des vues CDS (vues d'interface, vues de projection et vues dédiées aux aides à la recherche), définir les comportements associés (Behaviour Definitions) et développer leurs classes d'implémentation (Behaviour Implementation Classes).
 - Développer des applications selon le modèle ABAP RESTful Application Programming Model (RAP), en maîtrisant le cycle de vie des données et la gestion des enregistrements en mode Draft.
 - Implémenter la logique métier dans les classes d'implémentation des comportements à l'aide de l'EML (Entity Manipulation Language).
 - Mettre en œuvre les validations et les déterminations RAP pour automatiser les identifiants et contrôler la cohérence des données, notamment au moyen de contrôles anti-doublons.
@@ -51,7 +51,7 @@ Vous devez donc concevoir et développer une application personnalisée, plus si
 
 ## 5. Architecture du modèle de données
 
-Le projet repose sur trois entités métier principales : Client, Facture et Réclamation. SAP S/4HANA dispose déjà de modèles de données standards pour la gestion des clients, notamment à travers le Business Partner, ainsi que pour la gestion des factures commerciales au sein du module SD (Sales and Distribution). Toutefois, afin de mettre en pratique les compétences acquises en dictionnaire ABAP, CDS et RAP, vous devrez créer vos propres modèles de données pour les entités Client et Facture. Ces modèles devront intégrer les tables de base de données, les éléments de données (Data Elements), les domaines (Domains), les vues CDS (CDS Views) et les comportements RAP (Behavior Definitions et Behavior Implementations) nécessaires à leur gestion. Cette approche pédagogique permet de maîtriser les différentes étapes de conception et de développement d'applications ABAP Cloud, sans dépendre directement des modèles de données standards de SAP S/4HANA.
+Le projet repose sur trois entités métier principales : Client, Facture et Réclamation. SAP S/4HANA dispose déjà de modèles de données standards pour la gestion des clients, notamment à travers le Business Partner, ainsi que pour la gestion des factures commerciales au sein du module SD (Sales and Distribution). Toutefois, afin de mettre en pratique les compétences acquises en dictionnaire ABAP, CDS et RAP, vous devrez créer vos propres modèles de données pour les entités Client et Facture. Ces modèles devront intégrer les tables de base de données, les éléments de données (Data Elements), les domaines (Domains), les vues CDS (CDS Views) et les comportements RAP (Behaviour Definitions et Behaviour Implementations) nécessaires à leur gestion. Cette approche pédagogique permet de maîtriser les différentes étapes de conception et de développement d'applications ABAP Cloud, sans dépendre directement des modèles de données standards de SAP S/4HANA.
 
 ## 6. Environnement de développement
 
@@ -185,9 +185,9 @@ Lancez la génération automatique des objets ABAP nécessaires à la mise en pl
    - Data Model > CDS Entity Alias > Customers
 4. Laissez le système attribuer automatiquement les noms aux autres objets ABAP qui seront générés.
 
-### 7. Implémentation du comportement (Behavior)
+### 7. Implémentation du comportement (Behaviour)
 
-Adaptez la définition du comportement Behavior Definition ZR_2384CUSTOMERS afin de générer automatiquement le numéro de client lors de la création d'un nouvel enregistrement et de contrôler la validité des données saisies.
+Adaptez la définition du comportement Behaviour Definition ZR_2384CUSTOMERS afin de générer automatiquement le numéro de client lors de la création d'un nouvel enregistrement et de contrôler la validité des données saisies.
 
 **Tâches :**
 
@@ -229,7 +229,7 @@ Configurez l'interface utilisateur de l'application afin de :
 
 Créez une vue CDS de type Value Help permettant de rechercher un client à partir de son numéro ou de son nom.
 
-**Navigation ADT :** New > Other ABAP Objects > Core Data Services > Data Defintion > Entity View Data Definition Creation
+**Navigation ADT :** New > Other ABAP Objects > Core Data Services > Data Definition > Entity View Data Definition Creation
 
 | Propriété | Valeur |
 | --- | --- |
@@ -298,7 +298,7 @@ Lancez la génération automatique des objets ABAP nécessaires à la mise en pl
 
 Associez l’aide à la recherche précédemment créés au champ CustomerID de la vue CDS ZC2384INVOICES, afin de permettre la recherche et la sélection d'un client à partir de son numéro et de son nom.
 
-**Navigation ADT :** Package ZLIORA_2384 > Core Data Services > Data Defintion > ZC2384INVOICES Field CustomerID
+**Navigation ADT :** Package ZLIORA_2384 > Core Data Services > Data Definition > ZC2384INVOICES Field CustomerID
 
 | Propriété | Valeur |
 | --- | --- |
@@ -306,14 +306,14 @@ Associez l’aide à la recherche précédemment créés au champ CustomerID de 
 | Parameter Entity Name | ZI_2384_CUSTOMERS_SH |
 | Parameter Entity Element | CustomerID |
 
-### 6. Implémentation du comportement (Behavior)
+### 6. Implémentation du comportement (Behaviour)
 
-Adaptez la définition de comportement (Behavior Definition ZR_2384INVOICES) afin de générer automatiquement le numéro de facture lors de la création d'un nouvel enregistrement, et de valider que le numéro de client est renseigné et que le montant saisi est positif et non nul.
+Adaptez la définition de comportement (Behaviour Definition ZR_2384INVOICES) afin de générer automatiquement le numéro de facture lors de la création d'un nouvel enregistrement, et de valider que le numéro de client est renseigné et que le montant saisi est positif et non nul.
 
 **Tâches :**
 
 1. Rendre le champ InvoiceID non modifiable par l'utilisateur (read only).
-2. Ajoutez au Behavior une détermination setInvoiceID, déclenchée automatiquement lors de la création d'une facture (on modify { create; }).
+2. Ajoutez au Behaviour une détermination setInvoiceID, déclenchée automatiquement lors de la création d'une facture (on modify { create; }).
 3. Implémentez cette détermination en utilisant ABAP SQL afin de récupérer le dernier numéro de facture enregistré dans la base de données, puis de calculer le numéro suivant en l'incrémentant de un. Utilisez l’ EML pour renseigner le champ InvoiceID du nouvel enregistrement avec la valeur calculée.
 4. Implémentez une validation validateCustomerId en utilisant ABAP SQL afin de contrôler le contenu du champ CustomerId avec une valeur valide lors de la sauvegarde (on save), affichez un message « Please enter a valid customer number » lorsque le numéro de client n’est pas valide.
 5. Implémentez une validation validateAmountCurrency lors de la sauvegarde (on save) afin de vérifier que le montant de la facture (Amount) est strictement positif et que la devise (Currency) est obligatoirement renseignée. Affichez un message d'erreur lorsque l'une de ces conditions n'est pas respectée.
@@ -328,7 +328,7 @@ Exposez l’aide à la recherche ZI_2384_CUSTOMERS_SH dans la définition de vot
 Expose                           ZI_2384_CUSTOMERS_SH
 ```
 
-### 8. Configuration de l'interface utilisateur (UI)
+### 8. Configuration de l'interface utilisateur
 
 Configurez l'écran d'affichage de l'application en conservant uniquement les filtres sur le numéro de facture, le numéro de client et la date de facture. Masquez dans la liste les données techniques telles que l'UUID ainsi que l'utilisateur et la date de dernière modification.
 
@@ -587,7 +587,7 @@ Aide à la recherche pour le statut Field Status
 | Parameter Entity Name | ZI_2384_CLAIMSTATUS_SH |
 | Parameter Field Name | status |
 
-### Configuration de l'interface utilisateur (UI)
+#### Configuration de l'interface utilisateur (UI)
 
 Configurez l'écran de l'application en conservant uniquement les filtres sur le numéro de réclamation, le numéro de client, le nom du client et le statut de la réclamation. Masquez dans la liste les données techniques telles que l'UUID ainsi que l'utilisateur et la date de dernière modification.
 
@@ -600,9 +600,9 @@ Configurez l'écran de l'application en conservant uniquement les filtres sur le
 | LastChangedBy | @UI.hidden | True |
 | LastChangedAt | @UI.hidden | True |
 
-### 12. Implémentation du comportement (Behavior)
+### 12. Implémentation du comportement (Behaviour)
 
-Adaptez la définition du Behavior Definition ZR_2384CUSTCLAIMS afin de permettre la génération automatique du numéro de réclamation lors de la création d’un nouvel enregistrement et de mettre en place les déterminations et les validations nécessaires au contrôle des données.
+Adaptez la définition du Behaviour Definition ZR_2384CUSTCLAIMS afin de permettre la génération automatique du numéro de réclamation lors de la création d’un nouvel enregistrement et de mettre en place les déterminations et les validations nécessaires au contrôle des données.
 
 **Tâches :**
 
@@ -610,7 +610,7 @@ Adaptez la définition du Behavior Definition ZR_2384CUSTCLAIMS afin de permettr
    - Marquez les champs ClaimID, CustomerName, CustomerID et ClaimUUID en lecture seule permanente.
    - Configurez le champ InvoiceID avec un contrôle dynamique par instance (Instance Features) afin qu'il soit modifiable lors de la création, puis automatiquement en lecture seule lors de la modification d'une réclamation existante.
    - Marquez les champs Reason et Status comme obligatoires (mandatory).
-2. Ajoutez au Behavior les déterminations automatiques :
+2. Ajoutez au Behaviour les déterminations automatiques :
    - setClaimID on modify { create; } et setCustomerName on save { create; field InvoiceID; } : déclenchées automatiquement lors de la modification à la création (on modify { create; }).
    - setCustomerID : déclenchée automatiquement lors de la sauvegarde (on save { create; field InvoiceID; }) pour déterminer le client à partir de la facture saisie.
 3. Implémentez les déterminations en utilisant ABAP SQL et l'EML :

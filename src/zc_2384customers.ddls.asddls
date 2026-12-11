@@ -18,6 +18,14 @@ define root view entity ZC_2384CUSTOMERS
   Street,
   PostalCode,
   City,
+  @Consumption.valueHelpDefinition: [{
+    entity: {
+      name: 'I_CountryStdVH',
+      element: 'Country'
+    },
+    useForValidation: true
+  }]
+  CountryCode,
   CountryCode,
   PhoneNumber,
   EmailAddress,
