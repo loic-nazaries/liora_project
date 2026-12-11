@@ -31,6 +31,11 @@
           <target>Aide à la recherche des statuts</target>
           <note>End user text label for entity ZI_2384_CLAIMSTATUS_SH.</note>
         </trans-unit>
+        <trans-unit id="DATA_DEFINITION:ZI_2384_CLAIMSTATUS_SH:ENDUSERTEXT.LABEL:LANGUAGE" maxwidth="40" size-unit="char">
+          <source>Language</source>
+          <target>Langue</target>
+          <note>End user text label for Language in entity ZI_2384_CLAIMSTATUS_SH.</note>
+        </trans-unit>
       </group>
       <group datatype="x-DATA_DEFINITION" resname="ZR_2384CUSTOMERS">
         <trans-unit id="DATA_DEFINITION:ZR_2384CUSTOMERS:ENDUSERTEXT.LABEL:ENTITY" maxwidth="40" size-unit="char">
@@ -66,6 +71,21 @@
           <target>Aide à la recherche des factures</target>
           <note>End user text label for entity ZI_2384_INVOICES_SH.</note>
         </trans-unit>
+        <trans-unit id="DATA_DEFINITION:ZI_2384_INVOICES_SH:ENDUSERTEXT.LABEL:INVOICEID" maxwidth="40" size-unit="char">
+          <source>Invoice ID</source>
+          <target>ID de facture</target>
+          <note>End user text label for Invoice ID in entity ZI_2384_INVOICES_SH.</note>
+        </trans-unit>
+        <trans-unit id="DATA_DEFINITION:ZI_2384_INVOICES_SH:ENDUSERTEXT.LABEL:CUSTOMERNAME" maxwidth="40" size-unit="char">
+          <source>Last Name</source>
+          <target>Nom du client</target>
+          <note>End user text label for Customer Name in entity ZI_2384_INVOICES_SH.</note>
+        </trans-unit>
+        <trans-unit id="DATA_DEFINITION:ZI_2384_INVOICES_SH:ENDUSERTEXT.LABEL:CLAIMINPROGRESS" maxwidth="40" size-unit="char">
+          <source>Claim in Progress</source>
+          <target>Réclamation en cours</target>
+          <note>End user text label for Claim in Progress in entity ZI_2384_INVOICES_SH.</note>
+        </trans-unit>
       </group>
       <group datatype="x-DOMAIN" resname="Z2384CLAIMSTATUS">
         <trans-unit id="DOMAIN:Z2384CLAIMSTATUS:FIXED_VALUE_DESCRIPTION:N" maxwidth="60" size-unit="char">
@@ -95,6 +115,11 @@
         </trans-unit>
       </group>
       <group datatype="x-METADATA_EXTENSION" resname="ZC_2384CUSTCLAIMS">
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:ENDUSERTEXT.LABEL:FIELD:CUSTOMERID" maxwidth="40" size-unit="char">
+          <source>Customer ID</source>
+          <target>Identifiant client</target>
+          <note>End user text label for field CUSTOMERID of entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
         <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:ENDUSERTEXT.LABEL:FIELD:INVOICEID" maxwidth="40" size-unit="char">
           <source>InvoiceID</source>
           <target>Identifiant de facture</target>
@@ -177,6 +202,41 @@
         </trans-unit>
       </group>
       <group datatype="x-METADATA_EXTENSION" resname="ZC_2384CUSTOMERS">
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTOMERS:ENDUSERTEXT.LABEL:FIELD:NAME" maxwidth="40" size-unit="char">
+          <source>Last Name</source>
+          <target>Nom de famille</target>
+          <note>End user text label for field NAME of entity ZC_2384CUSTOMERS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTOMERS:ENDUSERTEXT.LABEL:FIELD:PHONENUMBER" maxwidth="40" size-unit="char">
+          <source>Phone No.</source>
+          <target>Numéro de téléphone</target>
+          <note>End user text label for field PHONENUMBER of entity ZC_2384CUSTOMERS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTOMERS:ENDUSERTEXT.LABEL:FIELD:EMAILADDRESS" maxwidth="40" size-unit="char">
+          <source>E-Mail Address</source>
+          <target>Adresse e-mail</target>
+          <note>End user text label for field EMAILADDRESS of entity ZC_2384CUSTOMERS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTOMERS:ENDUSERTEXT.LABEL:FIELD:POSTALCODE" maxwidth="40" size-unit="char">
+          <source>Postal Code</source>
+          <target>Code postal</target>
+          <note>End user text label for field POSTALCODE of entity ZC_2384CUSTOMERS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTOMERS:ENDUSERTEXT.LABEL:FIELD:CITY" maxwidth="40" size-unit="char">
+          <source>City</source>
+          <target>Ville</target>
+          <note>End user text label for field CITY of entity ZC_2384CUSTOMERS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTOMERS:ENDUSERTEXT.LABEL:FIELD:CUSTOMERID" maxwidth="40" size-unit="char">
+          <source>Customer ID</source>
+          <target>Identifiant client</target>
+          <note>End user text label for field CUSTOMERID of entity ZC_2384CUSTOMERS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTOMERS:ENDUSERTEXT.LABEL:FIELD:STREET" maxwidth="40" size-unit="char">
+          <source>Street</source>
+          <target>Rue</target>
+          <note>End user text label for field STREET of entity ZC_2384CUSTOMERS.</note>
+        </trans-unit>
         <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTOMERS:ENDUSERTEXT.LABEL:FIELD:CUSTOMERUUID" maxwidth="40" size-unit="char">
           <source>CustomerUUID</source>
           <target>UUID du client</target>
@@ -199,6 +259,11 @@
         </trans-unit>
       </group>
       <group datatype="x-METADATA_EXTENSION" resname="ZC_2384INVOICES">
+        <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:ENDUSERTEXT.LABEL:FIELD:CUSTOMERID" maxwidth="40" size-unit="char">
+          <source>Customer ID</source>
+          <target>Identifiant client</target>
+          <note>End user text label for field CUSTOMERID of entity ZC_2384INVOICES.</note>
+        </trans-unit>
         <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:ENDUSERTEXT.LABEL:FIELD:COMMENTS" maxwidth="40" size-unit="char">
           <source>Comments</source>
           <target>Commentaires</target>
@@ -366,6 +431,38 @@
           <source>Please enter a valid email address.</source>
           <target>Veuillez saisir une adresse email valide.</target>
           <note>Short description for message 003 of message class Z2384_CUSTOMER_MSG.</note>
+        </trans-unit>
+      </group>
+      <group datatype="x-MESSAGE_CLASS" resname="Z2384_CLAIM_MSG">
+        <trans-unit id="MESSAGE_CLASS:Z2384_CLAIM_MSG:SHORT_TEXT:001" maxwidth="73" size-unit="char">
+          <source>Customer not found</source>
+          <target>Client introuvable</target>
+          <note>Short description for message 001 of message class Z2384_CLAIM_MSG.</note>
+        </trans-unit>
+        <trans-unit id="MESSAGE_CLASS:Z2384_CLAIM_MSG:SHORT_TEXT:002" maxwidth="73" size-unit="char">
+          <source>Invoice not found</source>
+          <target>Facture introuvable</target>
+          <note>Short description for message 002 of message class Z2384_CLAIM_MSG.</note>
+        </trans-unit>
+        <trans-unit id="MESSAGE_CLASS:Z2384_CLAIM_MSG:SHORT_TEXT:003" maxwidth="73" size-unit="char">
+          <source>Reason and Status are mandatory</source>
+          <target>Le motif et le statut sont obligatoires</target>
+          <note>Short description for message 003 of message class Z2384_CLAIM_MSG.</note>
+        </trans-unit>
+        <trans-unit id="MESSAGE_CLASS:Z2384_CLAIM_MSG:SHORT_TEXT:004" maxwidth="73" size-unit="char">
+          <source>Please enter a valid Invoice Number.</source>
+          <target>Veuillez saisir un numéro de facture valide.</target>
+          <note>Short description for message 004 of message class Z2384_CLAIM_MSG.</note>
+        </trans-unit>
+        <trans-unit id="MESSAGE_CLASS:Z2384_CLAIM_MSG:SHORT_TEXT:005" maxwidth="73" size-unit="char">
+          <source>A claim already exists for this invoice.</source>
+          <target>Une réclamation existe déjà pour cette facture.</target>
+          <note>Short description for message 005 of message class Z2384_CLAIM_MSG.</note>
+        </trans-unit>
+        <trans-unit id="MESSAGE_CLASS:Z2384_CLAIM_MSG:SHORT_TEXT:006" maxwidth="73" size-unit="char">
+          <source>Invalid status. Allowed values are N, A, P, C, or R.</source>
+          <target>Statut incorrect. Valeurs autorisées : N, A, P, C ou R.</target>
+          <note>Short description for message 006 of message class Z2384_CLAIM_MSG.</note>
         </trans-unit>
       </group>
     </body>

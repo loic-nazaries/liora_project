@@ -5,6 +5,7 @@
 @Search.searchable: true
 define view entity ZI_2384_claimstatus_sh as select from z2384claimstat
 {
+    @EndUserText.label: 'Language'
     key language as Language,
     @Search.defaultSearchElement: true
     key status as Status,

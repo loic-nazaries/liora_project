@@ -19,11 +19,14 @@ define view entity ZI_2384_INVOICES_SH
 {
   key Customers.customer_uuid        as CustomerUuid,
       @Search.defaultSearchElement: true
+      @EndUserText.label: 'Invoice ID'
   key Invoices.invoice_id            as InvoiceId,
       Invoices.customer_id           as CustomerId,
 
+      @EndUserText.label: 'Last Name'
       Customers.name                 as CustomerName,
 
+      @EndUserText.label: 'Claim in Progress'
       case
         when Claims.status = 'P' then 'Yes'
         else 'No'
