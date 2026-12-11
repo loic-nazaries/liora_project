@@ -1,17 +1,17 @@
 CLASS lhc_zr_2384invoices DEFINITION INHERITING FROM cl_abap_behavior_handler.
   PRIVATE SECTION.
-    METHODS:
-      get_global_authorizations FOR GLOBAL AUTHORIZATION
-        IMPORTING
-        REQUEST requested_authorizations FOR Invoices
-        RESULT result,
-      setInvoiceID FOR DETERMINE ON MODIFY
-       keys FOR Invoices~setInvoiceID,
-      validateCustomerId FOR VALIDATE ON SAVE
-       keys FOR Invoices~validateCustomerId,
-      validateAmountCurrency FOR VALIDATE ON SAVE
-       keys FOR Invoices~validateAmountCurrency.
+    METHODS get_global_authorizations FOR GLOBAL AUTHORIZATION
+              IMPORTING
+              REQUEST requested_authorizations FOR Invoices
+              RESULT result.
+    METHODS setInvoiceID FOR DETERMINE ON MODIFY
+             keys FOR Invoices~setInvoiceID.
+    METHODS validateCustomerId FOR VALIDATE ON SAVE
+             keys FOR Invoices~validateCustomerId.
+    METHODS validateAmountCurrency FOR VALIDATE ON SAVE
+             keys FOR Invoices~validateAmountCurrency.
 ENDCLASS.
+
 
 CLASS lhc_zr_2384invoices IMPLEMENTATION.
   METHOD get_global_authorizations.
@@ -26,11 +26,11 @@ CLASS lhc_zr_2384invoices IMPLEMENTATION.
 
     " EML: set InvoiceID on the new instances
     MODIFY ENTITIES OF zr_2384invoices IN LOCAL MODE
-      ENTITY Invoices
-        UPDATE FIELDS ( InvoiceID )
-        WITH VALUE #( FOR key IN keys
-                      ( %tky       = key-%tky
-                        InvoiceID = lv_max_invoice_id + 1 ) ).
+           ENTITY Invoices
+           UPDATE FIELDS ( InvoiceID )
+           WITH VALUE #( FOR key IN keys
+                         ( %tky      = key-%tky
+                           InvoiceID = lv_max_invoice_id + 1 ) ).
   ENDMETHOD.
 
   METHOD validateCustomerId.
@@ -54,9 +54,9 @@ CLASS lhc_zr_2384invoices IMPLEMENTATION.
       APPEND VALUE #( %tky                = ls_customer-%tky
                       %state_area         = 'VALIDATE_CUSTOMER_ID'
                       %element-CustomerID = if_abap_behv=>mk-on
-                      %msg                = new_message_with_text(
-                                                severity = if_abap_behv_message=>severity-error
-                                                text     = 'Please enter a valid customer number.' ) )
+                      %msg                = new_message( id       = 'Z2384_INVOICE_MSG'
+                                                         number   = '001'
+                                                         severity = if_abap_behv_message=>severity-error ) )
              TO reported-invoices.
     ENDLOOP.
   ENDMETHOD.
@@ -83,8 +83,9 @@ CLASS lhc_zr_2384invoices IMPLEMENTATION.
         APPEND VALUE #( %tky            = ls_amount-%tky
                         %state_area     = 'VALIDATE_AMOUNT_CURRENCY'
                         %element-Amount = if_abap_behv=>mk-on
-                        %msg            = new_message_with_text( severity = if_abap_behv_message=>severity-error
-                                                                 text     = 'Enter an amount greater than 0.' ) )
+                        %msg            = new_message( id       = 'Z2384_INVOICE_MSG'
+                                                       number   = '002'
+                                                       severity = if_abap_behv_message=>severity-error ) )
                TO reported-invoices.
       ENDIF.
 
@@ -92,11 +93,11 @@ CLASS lhc_zr_2384invoices IMPLEMENTATION.
         APPEND VALUE #( %tky              = ls_amount-%tky
                         %state_area       = 'VALIDATE_AMOUNT_CURRENCY'
                         %element-Currency = if_abap_behv=>mk-on
-                        %msg              = new_message_with_text( severity = if_abap_behv_message=>severity-error
-                                                                   text     = 'Enter a currency.' ) )
+                        %msg              = new_message( id       = 'Z2384_INVOICE_MSG'
+                                                         number   = '003'
+                                                         severity = if_abap_behv_message=>severity-error ) )
                TO reported-invoices.
       ENDIF.
     ENDLOOP.
   ENDMETHOD.
-
 ENDCLASS.

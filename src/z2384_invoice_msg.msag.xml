@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>Z2384_INVOICE_MSG</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Invoice validation messages</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z2384_INVOICE_MSG</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Please enter a valid customer number.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z2384_INVOICE_MSG</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Enter an amount greater than 0.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z2384_INVOICE_MSG</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Enter a currency.</TEXT>
+    </T100>
+   </T100>
+   <T100T>
+    <T100T>
+     <SPRSL>F</SPRSL>
+     <ARBGB>Z2384_INVOICE_MSG</ARBGB>
+     <STEXT>Messages de validation des factures</STEXT>
+    </T100T>
+   </T100T>
+   <T100_TEXTS>
+    <item>
+     <SPRSL>F</SPRSL>
+     <MSGNR>001</MSGNR>
+     <TEXT>Veuillez saisir un numéro de client valide.</TEXT>
+    </item>
+    <item>
+     <SPRSL>F</SPRSL>
+     <MSGNR>002</MSGNR>
+     <TEXT>Saisissez un montant supérieur à 0.</TEXT>
+    </item>
+    <item>
+     <SPRSL>F</SPRSL>
+     <MSGNR>003</MSGNR>
+     <TEXT>Saisissez une devise.</TEXT>
+    </item>
+   </T100_TEXTS>
+  </asx:values>
+ </asx:abap>
+</abapGit>
