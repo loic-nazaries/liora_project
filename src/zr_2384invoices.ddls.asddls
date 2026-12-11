@@ -17,11 +17,6 @@ define root view entity ZR_2384INVOICES
     useForValidation: true
   } ]
   currency as Currency,
-  @Consumption.valueHelpDefinition: [ {
-    entity.name: 'I_CurrencyStdVH', 
-    entity.element: 'Currency', 
-    useForValidation: true
-  } ]
   comments as Comments,
   @Semantics.user.createdBy: true
   created_by as CreatedBy,
