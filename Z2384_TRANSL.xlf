@@ -31,10 +31,10 @@
           <target>Aide à la recherche des statuts</target>
           <note>End user text label for entity ZI_2384_CLAIMSTATUS_SH.</note>
         </trans-unit>
-        <trans-unit id="DATA_DEFINITION:ZI_2384_CLAIMSTATUS_SH:ENDUSERTEXT.LABEL:LANGUAGE" maxwidth="40" size-unit="char">
+        <trans-unit id="DATA_DEFINITION:ZI_2384_CLAIMSTATUS_SH:ENDUSERTEXT.LABEL:FIELD:LANGUAGE" maxwidth="40" size-unit="char">
           <source>Language</source>
           <target>Langue</target>
-          <note>End user text label for Language in entity ZI_2384_CLAIMSTATUS_SH.</note>
+          <note>End user text label for field LANGUAGE of entity ZI_2384_CLAIMSTATUS_SH.</note>
         </trans-unit>
       </group>
       <group datatype="x-DATA_DEFINITION" resname="ZR_2384CUSTOMERS">
@@ -49,6 +49,11 @@
           <source>Customer Search Help</source>
           <target>Aide à la recherche des clients</target>
           <note>End user text label for entity ZI_2384_CUSTOMERS_SH.</note>
+        </trans-unit>
+        <trans-unit id="DATA_DEFINITION:ZI_2384_CUSTOMERS_SH:ENDUSERTEXT.LABEL:FIELD:NAME" maxwidth="40" size-unit="char">
+          <source>Last Name</source>
+          <target>Nom de famille</target>
+          <note>End user text label for field NAME of entity ZI_2384_CUSTOMERS_SH.</note>
         </trans-unit>
       </group>
       <group datatype="x-DATA_DEFINITION" resname="ZR_2384INVOICES">
@@ -71,20 +76,20 @@
           <target>Aide à la recherche des factures</target>
           <note>End user text label for entity ZI_2384_INVOICES_SH.</note>
         </trans-unit>
-        <trans-unit id="DATA_DEFINITION:ZI_2384_INVOICES_SH:ENDUSERTEXT.LABEL:INVOICEID" maxwidth="40" size-unit="char">
+        <trans-unit id="DATA_DEFINITION:ZI_2384_INVOICES_SH:ENDUSERTEXT.LABEL:FIELD:INVOICEID" maxwidth="40" size-unit="char">
           <source>Invoice ID</source>
-          <target>ID de facture</target>
-          <note>End user text label for Invoice ID in entity ZI_2384_INVOICES_SH.</note>
+          <target>Identifiant de facture</target>
+          <note>End user text label for field INVOICEID of entity ZI_2384_INVOICES_SH.</note>
         </trans-unit>
-        <trans-unit id="DATA_DEFINITION:ZI_2384_INVOICES_SH:ENDUSERTEXT.LABEL:CUSTOMERNAME" maxwidth="40" size-unit="char">
+        <trans-unit id="DATA_DEFINITION:ZI_2384_INVOICES_SH:ENDUSERTEXT.LABEL:FIELD:CUSTOMERNAME" maxwidth="40" size-unit="char">
           <source>Last Name</source>
-          <target>Nom du client</target>
-          <note>End user text label for Customer Name in entity ZI_2384_INVOICES_SH.</note>
+          <target>Nom de famille</target>
+          <note>End user text label for field CUSTOMERNAME of entity ZI_2384_INVOICES_SH.</note>
         </trans-unit>
-        <trans-unit id="DATA_DEFINITION:ZI_2384_INVOICES_SH:ENDUSERTEXT.LABEL:CLAIMINPROGRESS" maxwidth="40" size-unit="char">
+        <trans-unit id="DATA_DEFINITION:ZI_2384_INVOICES_SH:ENDUSERTEXT.LABEL:FIELD:CLAIMINPROGRESS" maxwidth="40" size-unit="char">
           <source>Claim in Progress</source>
           <target>Réclamation en cours</target>
-          <note>End user text label for Claim in Progress in entity ZI_2384_INVOICES_SH.</note>
+          <note>End user text label for field CLAIMINPROGRESS of entity ZI_2384_INVOICES_SH.</note>
         </trans-unit>
       </group>
       <group datatype="x-DOMAIN" resname="Z2384CLAIMSTATUS">
