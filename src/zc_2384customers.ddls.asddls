@@ -1,16 +1,16 @@
 @Metadata.allowExtensions: true
 @Metadata.ignorePropagatedAnnotations: true
-@Endusertext: {
-  Label: 'Customers'
+@EndUserText: {
+  label: 'Customers'
 }
-@Objectmodel: {
-  Sapobjectnodetype.Name: 'Z2384CUSTOMERS'
+@ObjectModel: {
+  sapObjectNodeType.name: 'Z2384CUSTOMERS'
 }
 @AccessControl.authorizationCheck: #MANDATORY
 define root view entity ZC_2384CUSTOMERS
-  provider contract TRANSACTIONAL_QUERY
+  provider contract transactional_query
   as projection on ZR_2384CUSTOMERS
-  association [1..1] to ZR_2384CUSTOMERS as _BaseEntity on $projection.CUSTOMERUUID = _BaseEntity.CUSTOMERUUID
+  association [1..1] to ZR_2384CUSTOMERS as _BaseEntity on $projection.CustomerUUID = _BaseEntity.CustomerUUID
 {
   key CustomerUUID,
   CustomerID,
@@ -20,33 +20,32 @@ define root view entity ZC_2384CUSTOMERS
   City,
   @Consumption.valueHelpDefinition: [{
     entity: {
-      name: 'I_CountryStdVH',
+      name: 'I_CountryVH',
       element: 'Country'
     },
     useForValidation: true
   }]
   CountryCode,
-  CountryCode,
   PhoneNumber,
   EmailAddress,
   @Semantics: {
-    User.Createdby: true
+    user.createdBy: true
   }
   CreatedBy,
   @Semantics: {
-    Systemdatetime.Createdat: true
+    systemDateTime.createdAt: true
   }
   CreatedAt,
   @Semantics: {
-    User.Localinstancelastchangedby: true
+    user.localInstanceLastChangedBy: true
   }
   LocalLastChangedBy,
   @Semantics: {
-    Systemdatetime.Localinstancelastchangedat: true
+    systemDateTime.localInstanceLastChangedAt: true
   }
   LocalLastChangedAt,
   @Semantics: {
-    Systemdatetime.Lastchangedat: true
+    systemDateTime.lastChangedAt: true
   }
   LastChangedAt,
   _BaseEntity
