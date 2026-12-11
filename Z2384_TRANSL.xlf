@@ -1,0 +1,373 @@
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file datatype="plaintext" original="Z2384_TRANSL" source-language="en-US" target-language="fr-FR">
+    <header>
+      <tool tool-company="SAP SE" tool-id="urn:x-sap:maintain-translations-fiori-app" tool-name="Maintain Translations Fiori App" tool-version="1.0.0"/>
+    </header>
+    <body>
+      <group datatype="x-DATA_DEFINITION" resname="ZC_2384CUSTOMERS">
+        <trans-unit id="DATA_DEFINITION:ZC_2384CUSTOMERS:ENDUSERTEXT.LABEL:ENTITY" maxwidth="40" size-unit="char">
+          <source>Customers</source>
+          <target>Clients</target>
+          <note>End user text label for entity ZC_2384CUSTOMERS.</note>
+        </trans-unit>
+      </group>
+      <group datatype="x-DATA_DEFINITION" resname="ZC_2384INVOICES">
+        <trans-unit id="DATA_DEFINITION:ZC_2384INVOICES:ENDUSERTEXT.LABEL:ENTITY" maxwidth="40" size-unit="char">
+          <source>Invoices</source>
+          <target>Factures</target>
+          <note>End user text label for entity ZC_2384INVOICES.</note>
+        </trans-unit>
+      </group>
+      <group datatype="x-DATA_DEFINITION" resname="ZC_2384CUSTCLAIMS">
+        <trans-unit id="DATA_DEFINITION:ZC_2384CUSTCLAIMS:ENDUSERTEXT.LABEL:ENTITY" maxwidth="40" size-unit="char">
+          <source>Claims</source>
+          <target>Réclamations</target>
+          <note>End user text label for entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
+      </group>
+      <group datatype="x-DATA_DEFINITION" resname="ZI_2384_CLAIMSTATUS_SH">
+        <trans-unit id="DATA_DEFINITION:ZI_2384_CLAIMSTATUS_SH:ENDUSERTEXT.LABEL:ENTITY" maxwidth="40" size-unit="char">
+          <source>Claim Status Search Help</source>
+          <target>Aide à la recherche des statuts</target>
+          <note>End user text label for entity ZI_2384_CLAIMSTATUS_SH.</note>
+        </trans-unit>
+      </group>
+      <group datatype="x-DATA_DEFINITION" resname="ZR_2384CUSTOMERS">
+        <trans-unit id="DATA_DEFINITION:ZR_2384CUSTOMERS:ENDUSERTEXT.LABEL:ENTITY" maxwidth="40" size-unit="char">
+          <source>Customers</source>
+          <target>Clients</target>
+          <note>End user text label for entity ZR_2384CUSTOMERS.</note>
+        </trans-unit>
+      </group>
+      <group datatype="x-DATA_DEFINITION" resname="ZI_2384_CUSTOMERS_SH">
+        <trans-unit id="DATA_DEFINITION:ZI_2384_CUSTOMERS_SH:ENDUSERTEXT.LABEL:ENTITY" maxwidth="40" size-unit="char">
+          <source>Customer Search Help</source>
+          <target>Aide à la recherche des clients</target>
+          <note>End user text label for entity ZI_2384_CUSTOMERS_SH.</note>
+        </trans-unit>
+      </group>
+      <group datatype="x-DATA_DEFINITION" resname="ZR_2384INVOICES">
+        <trans-unit id="DATA_DEFINITION:ZR_2384INVOICES:ENDUSERTEXT.LABEL:ENTITY" maxwidth="40" size-unit="char">
+          <source>Invoices</source>
+          <target>Factures</target>
+          <note>End user text label for entity ZR_2384INVOICES.</note>
+        </trans-unit>
+      </group>
+      <group datatype="x-DATA_DEFINITION" resname="ZR_2384CUSTCLAIMS">
+        <trans-unit id="DATA_DEFINITION:ZR_2384CUSTCLAIMS:ENDUSERTEXT.LABEL:ENTITY" maxwidth="40" size-unit="char">
+          <source>###GENERATED Core Data Service Entity</source>
+          <target>###GENERATED Entité Core Data Service</target>
+          <note>End user text label for entity ZR_2384CUSTCLAIMS.</note>
+        </trans-unit>
+      </group>
+      <group datatype="x-DATA_DEFINITION" resname="ZI_2384_INVOICES_SH">
+        <trans-unit id="DATA_DEFINITION:ZI_2384_INVOICES_SH:ENDUSERTEXT.LABEL:ENTITY" maxwidth="40" size-unit="char">
+          <source>Invoices Search Help</source>
+          <target>Aide à la recherche des factures</target>
+          <note>End user text label for entity ZI_2384_INVOICES_SH.</note>
+        </trans-unit>
+      </group>
+      <group datatype="x-DOMAIN" resname="Z2384CLAIMSTATUS">
+        <trans-unit id="DOMAIN:Z2384CLAIMSTATUS:FIXED_VALUE_DESCRIPTION:N" maxwidth="60" size-unit="char">
+          <source>New</source>
+          <target>Nouvelle</target>
+          <note>Description for fixed value N of domain Z2384CLAIMSTATUS.</note>
+        </trans-unit>
+        <trans-unit id="DOMAIN:Z2384CLAIMSTATUS:FIXED_VALUE_DESCRIPTION:P" maxwidth="60" size-unit="char">
+          <source>In Progress</source>
+          <target>En cours</target>
+          <note>Description for fixed value P of domain Z2384CLAIMSTATUS.</note>
+        </trans-unit>
+        <trans-unit id="DOMAIN:Z2384CLAIMSTATUS:FIXED_VALUE_DESCRIPTION:A" maxwidth="60" size-unit="char">
+          <source>Approved</source>
+          <target>Approuvée</target>
+          <note>Description for fixed value A of domain Z2384CLAIMSTATUS.</note>
+        </trans-unit>
+        <trans-unit id="DOMAIN:Z2384CLAIMSTATUS:FIXED_VALUE_DESCRIPTION:R" maxwidth="60" size-unit="char">
+          <source>Rejected</source>
+          <target>Rejetée</target>
+          <note>Description for fixed value R of domain Z2384CLAIMSTATUS.</note>
+        </trans-unit>
+        <trans-unit id="DOMAIN:Z2384CLAIMSTATUS:FIXED_VALUE_DESCRIPTION:C" maxwidth="60" size-unit="char">
+          <source>Closed</source>
+          <target>Clôturée</target>
+          <note>Description for fixed value C of domain Z2384CLAIMSTATUS.</note>
+        </trans-unit>
+      </group>
+      <group datatype="x-METADATA_EXTENSION" resname="ZC_2384CUSTCLAIMS">
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:ENDUSERTEXT.LABEL:FIELD:INVOICEID" maxwidth="40" size-unit="char">
+          <source>InvoiceID</source>
+          <target>Identifiant de facture</target>
+          <note>End user text label for field INVOICEID of entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:UI.IDENTIFICATION$1$.LABEL:FIELD:INVOICEID" maxwidth="40" size-unit="char">
+          <source>InvoiceID</source>
+          <target>Identifiant de facture</target>
+          <note>UI identification label for field INVOICEID of entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:UI.LINEITEM$1$.LABEL:FIELD:INVOICEID" maxwidth="40" size-unit="char">
+          <source>InvoiceID</source>
+          <target>Identifiant de facture</target>
+          <note>UI line item label for field INVOICEID of entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:ENDUSERTEXT.LABEL:FIELD:CLAIMID" maxwidth="40" size-unit="char">
+          <source>ClaimID</source>
+          <target>Identifiant de réclamation</target>
+          <note>End user text label for field CLAIMID of entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:UI.IDENTIFICATION$1$.LABEL:FIELD:CLAIMID" maxwidth="40" size-unit="char">
+          <source>ClaimID</source>
+          <target>Identifiant de réclamation</target>
+          <note>UI identification label for field CLAIMID of entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:UI.LINEITEM$1$.LABEL:FIELD:CLAIMID" maxwidth="40" size-unit="char">
+          <source>ClaimID</source>
+          <target>Identifiant de réclamation</target>
+          <note>UI line item label for field CLAIMID of entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:ENDUSERTEXT.LABEL:FIELD:CLAIMUUID" maxwidth="40" size-unit="char">
+          <source>ClaimUUID</source>
+          <target>UUID de réclamation</target>
+          <note>End user text label for field CLAIMUUID of entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:UI.FACET$1$.LABEL:FIELD:CLAIMUUID" maxwidth="40" size-unit="char">
+          <source>General Information</source>
+          <target>Informations générales</target>
+          <note>UI facet label for field CLAIMUUID of entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:UI.IDENTIFICATION$1$.LABEL:FIELD:CLAIMUUID" maxwidth="40" size-unit="char">
+          <source>ClaimUUID</source>
+          <target>UUID de réclamation</target>
+          <note>UI identification label for field CLAIMUUID of entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:UI.LINEITEM$1$.LABEL:FIELD:CLAIMUUID" maxwidth="40" size-unit="char">
+          <source>ClaimUUID</source>
+          <target>UUID de réclamation</target>
+          <note>UI line item label for field CLAIMUUID of entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:ENDUSERTEXT.LABEL:FIELD:REASON" maxwidth="40" size-unit="char">
+          <source>Reason</source>
+          <target>Motif</target>
+          <note>End user text label for field REASON of entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:UI.IDENTIFICATION$1$.LABEL:FIELD:REASON" maxwidth="40" size-unit="char">
+          <source>Reason</source>
+          <target>Motif</target>
+          <note>UI identification label for field REASON of entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:UI.LINEITEM$1$.LABEL:FIELD:REASON" maxwidth="40" size-unit="char">
+          <source>Reason</source>
+          <target>Motif</target>
+          <note>UI line item label for field REASON of entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:ENDUSERTEXT.LABEL:FIELD:CUSTOMERNAME" maxwidth="40" size-unit="char">
+          <source>CustomerName</source>
+          <target>Nom du client</target>
+          <note>End user text label for field CUSTOMERNAME of entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:UI.IDENTIFICATION$1$.LABEL:FIELD:CUSTOMERNAME" maxwidth="40" size-unit="char">
+          <source>CustomerName</source>
+          <target>Nom du client</target>
+          <note>UI identification label for field CUSTOMERNAME of entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:UI.LINEITEM$1$.LABEL:FIELD:CUSTOMERNAME" maxwidth="40" size-unit="char">
+          <source>CustomerName</source>
+          <target>Nom du client</target>
+          <note>UI line item label for field CUSTOMERNAME of entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
+      </group>
+      <group datatype="x-METADATA_EXTENSION" resname="ZC_2384CUSTOMERS">
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTOMERS:ENDUSERTEXT.LABEL:FIELD:CUSTOMERUUID" maxwidth="40" size-unit="char">
+          <source>CustomerUUID</source>
+          <target>UUID du client</target>
+          <note>End user text label for field CUSTOMERUUID of entity ZC_2384CUSTOMERS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTOMERS:UI.FACET$1$.LABEL:FIELD:CUSTOMERUUID" maxwidth="40" size-unit="char">
+          <source>General Information</source>
+          <target>Informations générales</target>
+          <note>UI facet label for field CUSTOMERUUID of entity ZC_2384CUSTOMERS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTOMERS:UI.IDENTIFICATION$1$.LABEL:FIELD:CUSTOMERUUID" maxwidth="40" size-unit="char">
+          <source>CustomerUUID</source>
+          <target>UUID du client</target>
+          <note>UI identification label for field CUSTOMERUUID of entity ZC_2384CUSTOMERS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTOMERS:UI.LINEITEM$1$.LABEL:FIELD:CUSTOMERUUID" maxwidth="40" size-unit="char">
+          <source>CustomerUUID</source>
+          <target>UUID du client</target>
+          <note>UI line item label for field CUSTOMERUUID of entity ZC_2384CUSTOMERS.</note>
+        </trans-unit>
+      </group>
+      <group datatype="x-METADATA_EXTENSION" resname="ZC_2384INVOICES">
+        <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:ENDUSERTEXT.LABEL:FIELD:COMMENTS" maxwidth="40" size-unit="char">
+          <source>Comments</source>
+          <target>Commentaires</target>
+          <note>End user text label for field COMMENTS of entity ZC_2384INVOICES.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:UI.IDENTIFICATION$1$.LABEL:FIELD:COMMENTS" maxwidth="40" size-unit="char">
+          <source>Comments</source>
+          <target>Commentaires</target>
+          <note>UI identification label for field COMMENTS of entity ZC_2384INVOICES.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:UI.LINEITEM$1$.LABEL:FIELD:COMMENTS" maxwidth="40" size-unit="char">
+          <source>Comments</source>
+          <target>Commentaires</target>
+          <note>UI line item label for field COMMENTS of entity ZC_2384INVOICES.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:ENDUSERTEXT.LABEL:FIELD:INVOICEDATE" maxwidth="40" size-unit="char">
+          <source>InvoiceDate</source>
+          <target>Date de facture</target>
+          <note>End user text label for field INVOICEDATE of entity ZC_2384INVOICES.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:UI.IDENTIFICATION$1$.LABEL:FIELD:INVOICEDATE" maxwidth="40" size-unit="char">
+          <source>InvoiceDate</source>
+          <target>Date de facture</target>
+          <note>UI identification label for field INVOICEDATE of entity ZC_2384INVOICES.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:UI.LINEITEM$1$.LABEL:FIELD:INVOICEDATE" maxwidth="40" size-unit="char">
+          <source>InvoiceDate</source>
+          <target>Date de facture</target>
+          <note>UI line item label for field INVOICEDATE of entity ZC_2384INVOICES.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:ENDUSERTEXT.LABEL:FIELD:INVOICEID" maxwidth="40" size-unit="char">
+          <source>InvoiceID</source>
+          <target>Identifiant de facture</target>
+          <note>End user text label for field INVOICEID of entity ZC_2384INVOICES.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:UI.IDENTIFICATION$1$.LABEL:FIELD:INVOICEID" maxwidth="40" size-unit="char">
+          <source>InvoiceID</source>
+          <target>Identifiant de facture</target>
+          <note>UI identification label for field INVOICEID of entity ZC_2384INVOICES.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:UI.LINEITEM$1$.LABEL:FIELD:INVOICEID" maxwidth="40" size-unit="char">
+          <source>InvoiceID</source>
+          <target>Identifiant de facture</target>
+          <note>UI line item label for field INVOICEID of entity ZC_2384INVOICES.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:ENDUSERTEXT.LABEL:FIELD:AMOUNT" maxwidth="40" size-unit="char">
+          <source>Amount</source>
+          <target>Montant</target>
+          <note>End user text label for field AMOUNT of entity ZC_2384INVOICES.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:UI.IDENTIFICATION$1$.LABEL:FIELD:AMOUNT" maxwidth="40" size-unit="char">
+          <source>Amount</source>
+          <target>Montant</target>
+          <note>UI identification label for field AMOUNT of entity ZC_2384INVOICES.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:UI.LINEITEM$1$.LABEL:FIELD:AMOUNT" maxwidth="40" size-unit="char">
+          <source>Amount</source>
+          <target>Montant</target>
+          <note>UI line item label for field AMOUNT of entity ZC_2384INVOICES.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:ENDUSERTEXT.LABEL:FIELD:INVOICEUUID" maxwidth="40" size-unit="char">
+          <source>InvoiceUUID</source>
+          <target>UUID de facture</target>
+          <note>End user text label for field INVOICEUUID of entity ZC_2384INVOICES.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:UI.FACET$1$.LABEL:FIELD:INVOICEUUID" maxwidth="40" size-unit="char">
+          <source>General Information</source>
+          <target>Informations générales</target>
+          <note>UI facet label for field INVOICEUUID of entity ZC_2384INVOICES.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:UI.IDENTIFICATION$1$.LABEL:FIELD:INVOICEUUID" maxwidth="40" size-unit="char">
+          <source>InvoiceUUID</source>
+          <target>UUID de facture</target>
+          <note>UI identification label for field INVOICEUUID of entity ZC_2384INVOICES.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:UI.LINEITEM$1$.LABEL:FIELD:INVOICEUUID" maxwidth="40" size-unit="char">
+          <source>InvoiceUUID</source>
+          <target>UUID de facture</target>
+          <note>UI line item label for field INVOICEUUID of entity ZC_2384INVOICES.</note>
+        </trans-unit>
+      </group>
+      <group datatype="x-DATA_ELEMENT" resname="Z2384CUSTOMERID">
+        <trans-unit id="DATA_ELEMENT:Z2384CUSTOMERID:SHORT_DESCRIPTION" maxwidth="60" size-unit="char">
+          <source>Customer Id</source>
+          <target>Identifiant client</target>
+          <note>Short description for Data Element Z2384CUSTOMERID.</note>
+        </trans-unit>
+        <trans-unit id="DATA_ELEMENT:Z2384CUSTOMERID:SHORT_FIELD_LABEL" maxwidth="10" size-unit="char">
+          <source>ID</source>
+          <target>ID</target>
+          <note>Short field label for Data Element Z2384CUSTOMERID.</note>
+        </trans-unit>
+        <trans-unit id="DATA_ELEMENT:Z2384CUSTOMERID:MEDIUM_FIELD_LABEL" maxwidth="20" size-unit="char">
+          <source>Customer ID</source>
+          <target>Identifiant client</target>
+          <note>Medium field label for Data Element Z2384CUSTOMERID.</note>
+        </trans-unit>
+        <trans-unit id="DATA_ELEMENT:Z2384CUSTOMERID:LONG_FIELD_LABEL" maxwidth="40" size-unit="char">
+          <source>Customer Number</source>
+          <target>Numéro client</target>
+          <note>Long field label for Data Element Z2384CUSTOMERID.</note>
+        </trans-unit>
+        <trans-unit id="DATA_ELEMENT:Z2384CUSTOMERID:HEADING_FIELD_LABEL" maxwidth="55" size-unit="char">
+          <source>Customer ID</source>
+          <target>Identifiant client</target>
+          <note>Heading field label for Data Element Z2384CUSTOMERID.</note>
+        </trans-unit>
+      </group>
+      <group datatype="x-DATA_ELEMENT" resname="Z2384CLAIMSTATUS">
+        <trans-unit id="DATA_ELEMENT:Z2384CLAIMSTATUS:SHORT_DESCRIPTION" maxwidth="60" size-unit="char">
+          <source>Customer Claim Status</source>
+          <target>Statut de la réclamation client</target>
+          <note>Short description for Data Element Z2384CLAIMSTATUS.</note>
+        </trans-unit>
+        <trans-unit id="DATA_ELEMENT:Z2384CLAIMSTATUS:SHORT_FIELD_LABEL" maxwidth="10" size-unit="char">
+          <source>Status</source>
+          <target>Statut</target>
+          <note>Short field label for Data Element Z2384CLAIMSTATUS.</note>
+        </trans-unit>
+        <trans-unit id="DATA_ELEMENT:Z2384CLAIMSTATUS:MEDIUM_FIELD_LABEL" maxwidth="20" size-unit="char">
+          <source>Claim Status</source>
+          <target>Statut réclamation</target>
+          <note>Medium field label for Data Element Z2384CLAIMSTATUS.</note>
+        </trans-unit>
+        <trans-unit id="DATA_ELEMENT:Z2384CLAIMSTATUS:LONG_FIELD_LABEL" maxwidth="40" size-unit="char">
+          <source>Customer Claim Status</source>
+          <target>Statut de la réclamation client</target>
+          <note>Long field label for Data Element Z2384CLAIMSTATUS.</note>
+        </trans-unit>
+        <trans-unit id="DATA_ELEMENT:Z2384CLAIMSTATUS:HEADING_FIELD_LABEL" maxwidth="55" size-unit="char">
+          <source>Status</source>
+          <target>Statut</target>
+          <note>Heading field label for Data Element Z2384CLAIMSTATUS.</note>
+        </trans-unit>
+      </group>
+      <group datatype="x-MESSAGE_CLASS" resname="Z2384_INVOICE_MSG">
+        <trans-unit id="MESSAGE_CLASS:Z2384_INVOICE_MSG:SHORT_TEXT:001" maxwidth="73" size-unit="char">
+          <source>Please enter a valid customer number.</source>
+          <target>Veuillez saisir un numéro de client valide.</target>
+          <note>Short description for message 001 of message class Z2384_INVOICE_MSG.</note>
+        </trans-unit>
+        <trans-unit id="MESSAGE_CLASS:Z2384_INVOICE_MSG:SHORT_TEXT:002" maxwidth="73" size-unit="char">
+          <source>Enter an amount greater than 0.</source>
+          <target>Saisissez un montant supérieur à 0.</target>
+          <note>Short description for message 002 of message class Z2384_INVOICE_MSG.</note>
+        </trans-unit>
+        <trans-unit id="MESSAGE_CLASS:Z2384_INVOICE_MSG:SHORT_TEXT:003" maxwidth="73" size-unit="char">
+          <source>Enter a currency.</source>
+          <target>Saisissez une devise.</target>
+          <note>Short description for message 003 of message class Z2384_INVOICE_MSG.</note>
+        </trans-unit>
+      </group>
+      <group datatype="x-MESSAGE_CLASS" resname="Z2384_CUSTOMER_MSG">
+        <trans-unit id="MESSAGE_CLASS:Z2384_CUSTOMER_MSG:SHORT_TEXT:001" maxwidth="73" size-unit="char">
+          <source>Please enter the customer name.</source>
+          <target>Veuillez saisir un nom de client.</target>
+          <note>Short description for message 001 of message class Z2384_CUSTOMER_MSG.</note>
+        </trans-unit>
+        <trans-unit id="MESSAGE_CLASS:Z2384_CUSTOMER_MSG:SHORT_TEXT:002" maxwidth="73" size-unit="char">
+          <source>Please enter the email address.</source>
+          <target>Veuillez saisir une adresse email.</target>
+          <note>Short description for message 002 of message class Z2384_CUSTOMER_MSG.</note>
+        </trans-unit>
+        <trans-unit id="MESSAGE_CLASS:Z2384_CUSTOMER_MSG:SHORT_TEXT:003" maxwidth="73" size-unit="char">
+          <source>Please enter a valid email address.</source>
+          <target>Veuillez saisir une adresse email valide.</target>
+          <note>Short description for message 003 of message class Z2384_CUSTOMER_MSG.</note>
+        </trans-unit>
+      </group>
+    </body>
+  </file>
+</xliff>

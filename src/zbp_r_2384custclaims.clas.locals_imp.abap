@@ -71,8 +71,9 @@ CLASS lhc_zr_2384custclaims IMPLEMENTATION.
       IF sy-subrc <> 0.
         APPEND VALUE #( %tky                = ls_claim-%tky
                         %element-CustomerID = if_abap_behv=>mk-on
-                        %msg                = new_message_with_text( severity = if_abap_behv_message=>severity-error
-                                                                     text     = 'Customer not found' ) )
+                        %msg                = new_message( id       = 'Z2384_CLAIM_MSG'
+                                                           number   = '001'
+                                                           severity = if_abap_behv_message=>severity-error ) )
                TO reported-claims.
         CONTINUE.
       ENDIF.
@@ -100,8 +101,9 @@ CLASS lhc_zr_2384custclaims IMPLEMENTATION.
       IF sy-subrc <> 0.
         APPEND VALUE #( %tky               = ls_claim-%tky
                         %element-InvoiceID = if_abap_behv=>mk-on
-                        %msg               = new_message_with_text( severity = if_abap_behv_message=>severity-error
-                                                                    text     = 'Invoice not found' ) )
+                        %msg               = new_message( id       = 'Z2384_CLAIM_MSG'
+                                                          number   = '002'
+                                                          severity = if_abap_behv_message=>severity-error ) )
                TO reported-claims.
         CONTINUE.
       ENDIF.
@@ -129,8 +131,9 @@ CLASS lhc_zr_2384custclaims IMPLEMENTATION.
       APPEND VALUE #( %tky = ls_claim-%tky ) TO failed-claims.
 
       APPEND VALUE #( %tky = ls_claim-%tky
-                      %msg = new_message_with_text( severity = if_abap_behv_message=>severity-error
-                                                    text     = 'Reason and Status are mandatory' ) )
+                      %msg = new_message( id       = 'Z2384_CLAIM_MSG'
+                                          number   = '003'
+                                          severity = if_abap_behv_message=>severity-error ) )
              TO reported-claims.
     ENDLOOP.
   ENDMETHOD.
@@ -151,8 +154,9 @@ CLASS lhc_zr_2384custclaims IMPLEMENTATION.
         " 1. Check if the InvoiceID exists in the z2384invoices table
         APPEND VALUE #( %tky = ls_claim-%tky ) TO failed-claims.
         APPEND VALUE #( %tky = ls_claim-%tky
-                        %msg = new_message_with_text( severity = if_abap_behv_message=>severity-error
-                                                      text     = 'Please enter a valid Invoice Number.' ) )
+                        %msg = new_message( id       = 'Z2384_CLAIM_MSG'
+                                            number   = '004'
+                                            severity = if_abap_behv_message=>severity-error ) )
                TO reported-claims.
 
       ELSE.
@@ -167,8 +171,9 @@ CLASS lhc_zr_2384custclaims IMPLEMENTATION.
         IF sy-subrc = 0.
           APPEND VALUE #( %tky = ls_claim-%tky ) TO failed-claims.
           APPEND VALUE #( %tky = ls_claim-%tky
-                          %msg = new_message_with_text( severity = if_abap_behv_message=>severity-error
-                                                        text     = 'A claim already exists for this invoice.' ) )
+                          %msg = new_message( id       = 'Z2384_CLAIM_MSG'
+                                              number   = '005'
+                                              severity = if_abap_behv_message=>severity-error ) )
                  TO reported-claims.
         ENDIF.
       ENDIF.
@@ -178,10 +183,10 @@ CLASS lhc_zr_2384custclaims IMPLEMENTATION.
          AND ls_claim-Status <> 'N'         AND ls_claim-Status <> 'P' AND ls_claim-Status <> 'A'
          AND ls_claim-Status <> 'R'         AND ls_claim-Status <> 'C'.
         APPEND VALUE #( %tky = ls_claim-%tky ) TO failed-claims.
-        APPEND VALUE #(
-            %tky = ls_claim-%tky
-            %msg = new_message_with_text( severity = if_abap_behv_message=>severity-error
-                                          text     = 'Invalid status. Allowed values are N, A, P, C, or R.' ) )
+        APPEND VALUE #( %tky = ls_claim-%tky
+                        %msg = new_message( id       = 'Z2384_CLAIM_MSG'
+                                            number   = '006'
+                                            severity = if_abap_behv_message=>severity-error ) )
                TO reported-claims.
       ENDIF.
 

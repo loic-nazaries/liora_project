@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>Z2384_CUSTOMER_MSG</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Customer validation messages</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z2384_CUSTOMER_MSG</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Please enter the customer name.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z2384_CUSTOMER_MSG</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Please enter the email address.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z2384_CUSTOMER_MSG</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Please enter a valid email address.</TEXT>
+    </T100>
+   </T100>
+   <I18N_LANGS>
+    <LANGU>F</LANGU>
+   </I18N_LANGS>
+   <T100T>
+    <T100T>
+     <SPRSL>F</SPRSL>
+     <ARBGB>Z2384_CUSTOMER_MSG</ARBGB>
+     <STEXT>Messages de validation client</STEXT>
+    </T100T>
+   </T100T>
+   <T100_TEXTS>
+    <item>
+     <SPRSL>F</SPRSL>
+     <MSGNR>001</MSGNR>
+     <TEXT>Veuillez saisir un nom de client.</TEXT>
+    </item>
+    <item>
+     <SPRSL>F</SPRSL>
+     <MSGNR>002</MSGNR>
+     <TEXT>Veuillez saisir une adresse email.</TEXT>
+    </item>
+    <item>
+     <SPRSL>F</SPRSL>
+     <MSGNR>003</MSGNR>
+     <TEXT>Veuillez saisir une adresse email valide.</TEXT>
+    </item>
+   </T100_TEXTS>
+  </asx:values>
+ </asx:abap>
+</abapGit>

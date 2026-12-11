@@ -39,29 +39,29 @@ CLASS lhc_zr_2384customers IMPLEMENTATION.
 
   METHOD validateCustomerName.
     READ ENTITIES OF zr_2384customers IN LOCAL MODE
-      ENTITY Customers
-        FIELDS ( Name )
-        WITH CORRESPONDING #( keys )
-      RESULT DATA(lt_customers).
+         ENTITY Customers
+         FIELDS ( Name )
+         WITH CORRESPONDING #( keys )
+         RESULT DATA(lt_customers).
 
     LOOP AT lt_customers INTO DATA(ls_customer).
-      APPEND VALUE #(
-        %tky        = ls_customer-%tky
-        %state_area = 'VALIDATE_NAME'
-      ) TO reported-customers.
+      APPEND VALUE #( %tky        = ls_customer-%tky
+                      %state_area = 'VALIDATE_NAME' )
+             TO reported-customers.
 
-      IF ls_customer-Name IS INITIAL.
-        APPEND VALUE #( %tky = ls_customer-%tky ) TO failed-customers.
-
-        APPEND VALUE #(
-          %tky          = ls_customer-%tky
-          %state_area   = 'VALIDATE_NAME'
-          %element-Name = if_abap_behv=>mk-on
-          %msg          = new_message_with_text(
-            severity = if_abap_behv_message=>severity-error
-            text     = 'Please enter the customer name.' )
-        ) TO reported-customers.
+      IF ls_customer-Name IS NOT INITIAL.
+        CONTINUE.
       ENDIF.
+
+      APPEND VALUE #( %tky = ls_customer-%tky ) TO failed-customers.
+
+      APPEND VALUE #( %tky          = ls_customer-%tky
+                      %state_area   = 'VALIDATE_NAME'
+                      %element-Name = if_abap_behv=>mk-on
+                      %msg          = new_message( id       = 'Z2384_CUSTOMER_MSG'
+                                                   number   = '001'
+                                                   severity = if_abap_behv_message=>severity-error ) )
+             TO reported-customers.
     ENDLOOP.
   ENDMETHOD.
 
@@ -84,8 +84,9 @@ CLASS lhc_zr_2384customers IMPLEMENTATION.
         APPEND VALUE #( %tky                  = ls_customer-%tky
                         %state_area           = 'VALIDATE_EMAIL'
                         %element-EmailAddress = if_abap_behv=>mk-on
-                        %msg                  = new_message_with_text( severity = if_abap_behv_message=>severity-error
-                                                                       text     = 'Please enter the email address.' ) )
+                        %msg                  = new_message( id       = 'Z2384_CUSTOMER_MSG'
+                                                             number   = '002'
+                                                             severity = if_abap_behv_message=>severity-error ) )
                TO reported-customers.
         CONTINUE.
       ENDIF.
@@ -103,8 +104,9 @@ CLASS lhc_zr_2384customers IMPLEMENTATION.
       APPEND VALUE #( %tky                  = ls_customer-%tky
                       %state_area           = 'VALIDATE_EMAIL'
                       %element-EmailAddress = if_abap_behv=>mk-on
-                      %msg                  = new_message_with_text( severity = if_abap_behv_message=>severity-error
-                                                                     text     = 'Please enter a valid email address.' ) )
+                      %msg                  = new_message( id       = 'Z2384_CUSTOMER_MSG'
+                                                           number   = '003'
+                                                           severity = if_abap_behv_message=>severity-error ) )
              TO reported-customers.
     ENDLOOP.
   ENDMETHOD.

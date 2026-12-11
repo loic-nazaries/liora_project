@@ -47,9 +47,12 @@ The Fiori front end lives in a [separate repository](https://github.com/loic-naz
 
 ## French support
 
-- The application works in French as well as English: the claim status value help (`ZI_2384_CLAIMSTATUS_SH`) returns status descriptions in the session language, so the status list is populated when creating a claim in a French session.
+- Customer, invoice, and claim messages use the `Z2384_CUSTOMER_MSG`, `Z2384_INVOICE_MSG`, and `Z2384_CLAIM_MSG` message classes. Their abapGit objects contain English and French texts.
+- The [translation file](./Z2384_TRANSL.xlf) contains English-to-French translations exported from the **Maintain Translations app**, including CDS labels, metadata labels, data elements, domain values, and messages for customer, invoice and claim objects.
+- To update translations, import and activate the relevant objects in SAP, refresh the project in **Maintain Translations**, and download a new XLIFF file. Translate the texts, upload and publish the file, then synchronize the resulting SAP objects with abapGit. The XLIFF file is outside `src/` and is not imported automatically by abapGit.
+- The claim status value help (`ZI_2384_CLAIMSTATUS_SH`) returns status descriptions in the session language.
 - Status descriptions are language-dependent rows in table `Z2384CLAIMSTAT`. The status codes (`N`, `P`, `A`, `R`, `C`) are language-independent and must not change, because backend validation and the active-claim rule depend on them.
-- Further languages can be added the same way, with one row per status code and language.
+- Further languages also require one status-description row per code and language. Translated texts must be available in the target SAP system and the user session must request the corresponding language.
 
 ## Development
 

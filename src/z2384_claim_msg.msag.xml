@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>Z2384_CLAIM_MSG</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Claim validation messages</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z2384_CLAIM_MSG</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Customer not found</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z2384_CLAIM_MSG</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Invoice not found</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z2384_CLAIM_MSG</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Reason and Status are mandatory</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z2384_CLAIM_MSG</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Please enter a valid Invoice Number.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z2384_CLAIM_MSG</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>A claim already exists for this invoice.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z2384_CLAIM_MSG</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>Invalid status. Allowed values are N, A, P, C, or R.</TEXT>
+    </T100>
+   </T100>
+   <I18N_LANGS>
+    <LANGU>F</LANGU>
+   </I18N_LANGS>
+   <T100T>
+    <T100T>
+     <SPRSL>F</SPRSL>
+     <ARBGB>Z2384_CLAIM_MSG</ARBGB>
+     <STEXT>Messages de validation des réclamations</STEXT>
+    </T100T>
+   </T100T>
+   <T100_TEXTS>
+    <item>
+     <SPRSL>F</SPRSL>
+     <MSGNR>001</MSGNR>
+     <TEXT>Client introuvable</TEXT>
+    </item>
+    <item>
+     <SPRSL>F</SPRSL>
+     <MSGNR>002</MSGNR>
+     <TEXT>Facture introuvable</TEXT>
+    </item>
+    <item>
+     <SPRSL>F</SPRSL>
+     <MSGNR>003</MSGNR>
+     <TEXT>Le motif et le statut sont obligatoires</TEXT>
+    </item>
+    <item>
+     <SPRSL>F</SPRSL>
+     <MSGNR>004</MSGNR>
+     <TEXT>Veuillez saisir un numéro de facture valide.</TEXT>
+    </item>
+    <item>
+     <SPRSL>F</SPRSL>
+     <MSGNR>005</MSGNR>
+     <TEXT>Une réclamation existe déjà pour cette facture.</TEXT>
+    </item>
+    <item>
+     <SPRSL>F</SPRSL>
+     <MSGNR>006</MSGNR>
+     <TEXT>Statut incorrect. Valeurs autorisées : N, A, P, C ou R.</TEXT>
+    </item>
+   </T100_TEXTS>
+  </asx:values>
+ </asx:abap>
+</abapGit>
