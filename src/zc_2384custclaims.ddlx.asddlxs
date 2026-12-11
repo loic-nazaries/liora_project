@@ -41,6 +41,7 @@ annotate view ZC_2384CUSTCLAIMS with
   } ]
   ClaimID;
   
+  @EndUserText.label: 'Customer ID'
   @UI.identification: [ {
     position: 30 
   } ]

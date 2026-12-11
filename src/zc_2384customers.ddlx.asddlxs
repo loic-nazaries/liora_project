@@ -27,6 +27,7 @@ annotate view ZC_2384CUSTOMERS with
   @UI.hidden: true
   CustomerUUID;
   
+  @EndUserText.label: 'Customer ID'
   @UI.identification: [ {
     position: 20 
   } ]
@@ -38,6 +39,7 @@ annotate view ZC_2384CUSTOMERS with
   } ]
   CustomerID;
   
+  @EndUserText.label: 'Last Name'
   @UI.identification: [ {
     position: 30 
   } ]
@@ -49,6 +51,7 @@ annotate view ZC_2384CUSTOMERS with
   } ]
   Name;
   
+  @EndUserText.label: 'Street'
   @UI.identification: [ {
     position: 40 
   } ]
@@ -60,6 +63,7 @@ annotate view ZC_2384CUSTOMERS with
   // } ]
   Street;
   
+  @EndUserText.label: 'Postal Code'
   @UI.identification: [ {
     position: 50 
   } ]
@@ -71,6 +75,7 @@ annotate view ZC_2384CUSTOMERS with
   // } ]
   PostalCode;
   
+  @EndUserText.label: 'City'
   @UI.identification: [ {
     position: 60 
   } ]
@@ -93,6 +98,7 @@ annotate view ZC_2384CUSTOMERS with
   } ]
   CountryCode;
   
+  @EndUserText.label: 'Phone No.'
   @UI.identification: [ {
     position: 80 
   } ]
@@ -104,6 +110,7 @@ annotate view ZC_2384CUSTOMERS with
   // } ]
   PhoneNumber;
   
+  @EndUserText.label: 'E-Mail Address'
   @UI.identification: [ {
     position: 90 
   } ]

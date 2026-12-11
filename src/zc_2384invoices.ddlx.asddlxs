@@ -41,6 +41,7 @@ annotate view ZC_2384INVOICES with
   } ]
   InvoiceID;
   
+  @EndUserText.label: 'Customer ID'
   @UI.identification: [ {
     position: 30 
   } ]
