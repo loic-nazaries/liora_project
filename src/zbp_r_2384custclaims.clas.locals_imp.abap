@@ -176,7 +176,9 @@ CLASS lhc_zr_2384custclaims IMPLEMENTATION.
         SELECT SINGLE claim_id FROM z2384custclaims
           WHERE invoice_id  = @ls_claim-InvoiceID
             AND claim_id   <> @ls_claim-ClaimID
-            AND ( status = 'N' OR status = 'P' ).
+            AND ( status = 'N' OR status = 'P' )
+          " TODO: variable is assigned but never used (ABAP cleaner)
+          INTO @DATA(lv_other_claim).
 
         IF sy-subrc = 0.
           APPEND VALUE #( %tky = ls_claim-%tky ) TO failed-claims.
