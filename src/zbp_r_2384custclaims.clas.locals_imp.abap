@@ -124,17 +124,29 @@ CLASS lhc_zr_2384custclaims IMPLEMENTATION.
          RESULT DATA(lt_claims).
 
     LOOP AT lt_claims INTO DATA(ls_claim).
-      IF ls_claim-Reason IS NOT INITIAL AND ls_claim-Status IS NOT INITIAL.
-        CONTINUE.
+      " 1. Check if the Reason or Status are provided
+      IF ls_claim-Reason IS INITIAL OR ls_claim-Status IS INITIAL.
+        APPEND VALUE #( %tky = ls_claim-%tky ) TO failed-claims.
+        APPEND VALUE #( %tky            = ls_claim-%tky
+                        %element-Reason = if_abap_behv=>mk-on
+                        %element-Status = if_abap_behv=>mk-on
+                        %msg            = new_message( id       = 'Z2384_CLAIM_MSG'
+                                                       number   = '003'
+                                                       severity = if_abap_behv_message=>severity-error ) )
+               TO reported-claims.
+
+      " 2. Check if the Status is one of the allowed values
+      ELSEIF     ls_claim-Status <> 'N' AND ls_claim-Status <> 'P'
+             AND ls_claim-Status <> 'A' AND ls_claim-Status <> 'R'
+             AND ls_claim-Status <> 'C'.
+        APPEND VALUE #( %tky = ls_claim-%tky ) TO failed-claims.
+        APPEND VALUE #( %tky            = ls_claim-%tky
+                        %element-Status = if_abap_behv=>mk-on
+                        %msg            = new_message( id       = 'Z2384_CLAIM_MSG'
+                                                       number   = '006'
+                                                       severity = if_abap_behv_message=>severity-error ) )
+               TO reported-claims.
       ENDIF.
-
-      APPEND VALUE #( %tky = ls_claim-%tky ) TO failed-claims.
-
-      APPEND VALUE #( %tky = ls_claim-%tky
-                      %msg = new_message( id       = 'Z2384_CLAIM_MSG'
-                                          number   = '003'
-                                          severity = if_abap_behv_message=>severity-error ) )
-             TO reported-claims.
     ENDLOOP.
   ENDMETHOD.
 
@@ -164,9 +176,7 @@ CLASS lhc_zr_2384custclaims IMPLEMENTATION.
         SELECT SINGLE claim_id FROM z2384custclaims
           WHERE invoice_id  = @ls_claim-InvoiceID
             AND claim_id   <> @ls_claim-ClaimID
-            AND ( status = 'N' OR status = 'P' )
-          " TODO: variable is assigned but never used (ABAP cleaner)
-          INTO @DATA(lv_other_claim).
+            AND ( status = 'N' OR status = 'P' ).
 
         IF sy-subrc = 0.
           APPEND VALUE #( %tky = ls_claim-%tky ) TO failed-claims.
@@ -176,18 +186,6 @@ CLASS lhc_zr_2384custclaims IMPLEMENTATION.
                                               severity = if_abap_behv_message=>severity-error ) )
                  TO reported-claims.
         ENDIF.
-      ENDIF.
-
-      " 3. Check if the Status is one of the allowed values
-      IF     ls_claim-Status IS NOT INITIAL
-         AND ls_claim-Status <> 'N'         AND ls_claim-Status <> 'P' AND ls_claim-Status <> 'A'
-         AND ls_claim-Status <> 'R'         AND ls_claim-Status <> 'C'.
-        APPEND VALUE #( %tky = ls_claim-%tky ) TO failed-claims.
-        APPEND VALUE #( %tky = ls_claim-%tky
-                        %msg = new_message( id       = 'Z2384_CLAIM_MSG'
-                                            number   = '006'
-                                            severity = if_abap_behv_message=>severity-error ) )
-               TO reported-claims.
       ENDIF.
 
     ENDLOOP.
