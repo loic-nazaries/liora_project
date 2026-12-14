@@ -77,9 +77,8 @@ CLASS lhc_zr_2384invoices IMPLEMENTATION.
         CONTINUE.
       ENDIF.
 
-      APPEND VALUE #( %tky = ls_amount-%tky ) TO failed-invoices.
-
       IF ls_amount-Amount <= 0.
+        APPEND VALUE #( %tky = ls_amount-%tky ) TO failed-invoices.
         APPEND VALUE #( %tky            = ls_amount-%tky
                         %state_area     = 'VALIDATE_AMOUNT_CURRENCY'
                         %element-Amount = if_abap_behv=>mk-on
@@ -90,6 +89,7 @@ CLASS lhc_zr_2384invoices IMPLEMENTATION.
       ENDIF.
 
       IF ls_amount-Currency IS INITIAL.
+        APPEND VALUE #( %tky = ls_amount-%tky ) TO failed-invoices.
         APPEND VALUE #( %tky              = ls_amount-%tky
                         %state_area       = 'VALIDATE_AMOUNT_CURRENCY'
                         %element-Currency = if_abap_behv=>mk-on
