@@ -4,7 +4,8 @@
   label: 'Invoices'
 }
 @ObjectModel: {
-  sapObjectNodeType.name: 'Z2384INVOICES'
+  sapObjectNodeType.name: 'Z2384INVOICES',
+  semanticKey: [ 'InvoiceID' ]
 }
 @AccessControl.authorizationCheck: #MANDATORY
 define root view entity ZC_2384INVOICES

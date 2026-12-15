@@ -1,8 +1,10 @@
 @Metadata.layer: #CORE
 @UI.headerInfo.title.type: #STANDARD
-@UI.headerInfo.title.value: 'ClaimUUID'
+@UI.headerInfo.title.value: 'CustomerName'
 @UI.headerInfo.description.type: #STANDARD
 @UI.headerInfo.description.value: 'ClaimUUID'
+@UI.headerInfo.typeName: 'Customer Claim'
+@UI.headerInfo.typeNamePlural: 'Customer Claims'
 annotate view ZC_2384CUSTCLAIMS with
 {
   @UI.facet: [ {

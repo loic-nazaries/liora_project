@@ -1,8 +1,10 @@
 @Metadata.layer: #CORE
 @UI.headerInfo.title.type: #STANDARD
-@UI.headerInfo.title.value: 'CustomerUUID'
+@UI.headerInfo.title.value: 'Name'
 @UI.headerInfo.description.type: #STANDARD
-@UI.headerInfo.description.value: 'CustomerUUID'
+@UI.headerInfo.description.value: 'CustomerID'
+@UI.headerInfo.typeName: 'Customer'
+@UI.headerInfo.typeNamePlural: 'Customers'
 annotate view ZC_2384CUSTOMERS with
 {
   @UI.facet: [ {

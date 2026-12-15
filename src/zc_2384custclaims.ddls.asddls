@@ -4,7 +4,8 @@
   label: 'Claims'
 }
 @ObjectModel: {
-  sapObjectNodeType.name: 'Z2384CUSTCLAIMS'
+  sapObjectNodeType.name: 'Z2384CUSTCLAIMS',
+  semanticKey: [ 'ClaimID' ]
 }
 @AccessControl.authorizationCheck: #MANDATORY
 define root view entity ZC_2384CUSTCLAIMS

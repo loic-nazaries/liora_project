@@ -4,7 +4,8 @@
   label: 'Customers'
 }
 @ObjectModel: {
-  sapObjectNodeType.name: 'Z2384CUSTOMERS'
+  sapObjectNodeType.name: 'Z2384CUSTOMERS',
+  semanticKey: [ 'CustomerID' ]
 }
 @AccessControl.authorizationCheck: #MANDATORY
 define root view entity ZC_2384CUSTOMERS

@@ -1,8 +1,10 @@
 @Metadata.layer: #CORE
 @UI.headerInfo.title.type: #STANDARD
-@UI.headerInfo.title.value: 'InvoiceUUID'
+@UI.headerInfo.title.value: 'InvoiceID'
 @UI.headerInfo.description.type: #STANDARD
 @UI.headerInfo.description.value: 'InvoiceUUID'
+@UI.headerInfo.typeName: 'Invoice'
+@UI.headerInfo.typeNamePlural: 'Invoices'
 annotate view ZC_2384INVOICES with
 {
   @UI.facet: [ {
@@ -25,7 +27,7 @@ annotate view ZC_2384INVOICES with
     position: 10 
   } ]
   @UI.hidden: true
-  invoiceuuid;
+  InvoiceUUID;
   
   @EndUserText.label: 'InvoiceID'
   @UI.identification: [ {
