@@ -6,6 +6,7 @@
 define view entity ZI_2384_customers_sh
   as select from z2384customers
 {
+      @UI.hidden: true
   key customer_uuid         as CustomerUuid,
       @Search.defaultSearchElement: true
       customer_id           as CustomerId,
