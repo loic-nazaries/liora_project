@@ -120,6 +120,16 @@
         </trans-unit>
       </group>
       <group datatype="x-METADATA_EXTENSION" resname="ZC_2384CUSTCLAIMS">
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:UI.HEADERINFO.TYPENAME:ENTITY" maxwidth="40" size-unit="char">
+          <source>Customer Claim</source>
+          <target>Réclamation client</target>
+          <note>UI header information type name of entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:UI.HEADERINFO.TYPENAMEPLURAL:ENTITY" maxwidth="40" size-unit="char">
+          <source>Customer Claims</source>
+          <target>Réclamations clients</target>
+          <note>UI header information type name plural of entity ZC_2384CUSTCLAIMS.</note>
+        </trans-unit>
         <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTCLAIMS:ENDUSERTEXT.LABEL:FIELD:CUSTOMERID" maxwidth="40" size-unit="char">
           <source>Customer ID</source>
           <target>Identifiant client</target>
@@ -207,6 +217,16 @@
         </trans-unit>
       </group>
       <group datatype="x-METADATA_EXTENSION" resname="ZC_2384CUSTOMERS">
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTOMERS:UI.HEADERINFO.TYPENAME:ENTITY" maxwidth="40" size-unit="char">
+          <source>Customer</source>
+          <target>Client</target>
+          <note>UI header information type name of entity ZC_2384CUSTOMERS.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTOMERS:UI.HEADERINFO.TYPENAMEPLURAL:ENTITY" maxwidth="40" size-unit="char">
+          <source>Customers</source>
+          <target>Clients</target>
+          <note>UI header information type name plural of entity ZC_2384CUSTOMERS.</note>
+        </trans-unit>
         <trans-unit id="METADATA_EXTENSION:ZC_2384CUSTOMERS:ENDUSERTEXT.LABEL:FIELD:NAME" maxwidth="40" size-unit="char">
           <source>Last Name</source>
           <target>Nom de famille</target>
@@ -264,6 +284,16 @@
         </trans-unit>
       </group>
       <group datatype="x-METADATA_EXTENSION" resname="ZC_2384INVOICES">
+        <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:UI.HEADERINFO.TYPENAME:ENTITY" maxwidth="40" size-unit="char">
+          <source>Invoice</source>
+          <target>Facture</target>
+          <note>UI header information type name of entity ZC_2384INVOICES.</note>
+        </trans-unit>
+        <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:UI.HEADERINFO.TYPENAMEPLURAL:ENTITY" maxwidth="40" size-unit="char">
+          <source>Invoices</source>
+          <target>Factures</target>
+          <note>UI header information type name plural of entity ZC_2384INVOICES.</note>
+        </trans-unit>
         <trans-unit id="METADATA_EXTENSION:ZC_2384INVOICES:ENDUSERTEXT.LABEL:FIELD:CUSTOMERID" maxwidth="40" size-unit="char">
           <source>Customer ID</source>
           <target>Identifiant client</target>
