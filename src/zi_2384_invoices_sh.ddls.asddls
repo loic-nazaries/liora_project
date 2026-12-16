@@ -27,8 +27,8 @@ define view entity ZI_2384_INVOICES_SH
 
       @EndUserText.label: 'Claim in Progress'
       case
-        when Claims.status = 'P' then 'Yes'
-        else 'No'
+        when Claims.status is null then 'No'
+        else 'Yes'
       end                            as ClaimInProgress
 }
 
